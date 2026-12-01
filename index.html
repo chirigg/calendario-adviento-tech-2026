@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adviento Tech 2026</title>
+<meta name="description" content="Una tecnología por día hasta Navidad: librerías open source, herramientas y tendencias afines a lo que construimos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<style>
+  :root {
+    --bg: #0b1426;
+    --bg-2: #12203a;
+    --ink: #f3efe6;
+    --muted: #9fb0c8;
+    --gold: #f2c14e;
+    --red: #d64545;
+    --green: #2f8f5b;
+    --tree: #1f6b45;
+    --tree-2: #17543a;
+    --tree-3: #2a7d52;
+    --door: #8f2a2a;
+    --door-2: #a83636;
+    --door-edge: #5e1a1a;
+    --paper: #fbf7ee;
+    --paper-ink: #1b2233;
+    --paper-muted: #5a6478;
+    --radius: 14px;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: radial-gradient(1200px 700px at 70% -10%, #1d3358 0%, var(--bg) 60%) fixed, var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+
+  /* ---------- header ---------- */
+  header { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; justify-content: space-between; margin-bottom: 26px; }
+  .eyebrow { color: var(--gold); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 6vw, 58px); line-height: 1; margin: 6px 0 8px; letter-spacing: -.01em; }
+  h1 span { color: var(--gold); }
+  .lede { color: var(--muted); max-width: 52ch; margin: 0; line-height: 1.5; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    font: 600 14px var(--body); color: var(--ink); background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 10px 16px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; transition: background .2s, border-color .2s, transform .1s;
+  }
+  .btn:hover { background: rgba(255,255,255,.13); }
+  .btn:active { transform: scale(.97); }
+  .btn[aria-pressed="true"] { background: var(--gold); color: #2b1d00; border-color: var(--gold); }
+  .btn.nudge { animation: nudge 2.4s ease-in-out infinite; }
+  @keyframes nudge { 0%,100% { box-shadow: 0 0 0 0 rgba(242,193,78,.0); } 50% { box-shadow: 0 0 0 6px rgba(242,193,78,.25); } }
+
+  .stats { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .stats b { color: var(--ink); font-size: 18px; font-family: var(--display); }
+
+  /* ---------- layout ---------- */
+  main { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 34px; align-items: start; }
+  main > * { min-width: 0; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } main > .tree-card { order: 2; } }
+
+  /* ---------- tree ---------- */
+  .tree-card { position: sticky; top: 20px; text-align: center; }
+  @media (max-width: 820px) { .tree-card { position: static; max-width: 340px; margin: 0 auto; } }
+  .tree-card svg { width: 100%; height: auto; overflow: visible; }
+  .tree-caption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .light { animation: twinkle 1.8s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  .orn { cursor: pointer; transition: transform .2s; transform-box: fill-box; transform-origin: 50% 0%; }
+  .orn:hover { transform: scale(1.25); }
+  .orn.new { animation: drop .9s cubic-bezier(.3,1.6,.5,1) both, swing 3s ease-in-out .9s infinite; }
+  @keyframes drop { from { transform: translateY(-40px) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes swing { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  .star { transform-box: fill-box; transform-origin: center; animation: starspin 9s linear infinite; }
+  @keyframes starspin { to { transform: rotate(360deg); } }
+
+  /* ---------- doors ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px; }
+  .door {
+    position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius); perspective: 900px;
+    background: #071022; border: 1px solid rgba(255,255,255,.08);
+    cursor: pointer; padding: 0; color: inherit; font: inherit; text-align: center;
+  }
+  .door:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .inside {
+    position: absolute; inset: 0; border-radius: var(--radius); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 6px; padding: 10px;
+    background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c, #f2c14e) 35%, transparent), transparent 70%);
+  }
+  .inside .emoji { font-size: 34px; line-height: 1; }
+  .inside .name { font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.1; word-break: break-word; }
+  .inside .date { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .leaf {
+    position: absolute; inset: 0; border-radius: var(--radius); transform-origin: left center;
+    transition: transform .7s cubic-bezier(.5,.1,.25,1);
+    background:
+      linear-gradient(90deg, transparent 46%, rgba(242,193,78,.85) 46% 54%, transparent 54%),
+      linear-gradient(0deg, transparent 46%, rgba(242,193,78,.85) 46% 54%, transparent 54%),
+      linear-gradient(160deg, var(--door-2), var(--door));
+    border: 2px solid var(--door-edge);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 4px rgba(255,255,255,.06), 0 6px 16px rgba(0,0,0,.35);
+    backface-visibility: hidden;
+  }
+  .leaf .num {
+    font-family: var(--display); font-weight: 800; font-size: 40px; line-height: 1;
+    background: var(--door); padding: 6px 10px 8px; border-radius: 10px; min-width: 64px;
+    box-shadow: 0 0 0 2px var(--door-edge);
+  }
+  .leaf .sub { margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--door-edge); padding: 3px 8px; border-radius: 999px; color: #ffe9c2; }
+  .door.alt .leaf { background:
+      linear-gradient(90deg, transparent 46%, rgba(255,255,255,.75) 46% 54%, transparent 54%),
+      linear-gradient(0deg, transparent 46%, rgba(255,255,255,.75) 46% 54%, transparent 54%),
+      linear-gradient(160deg, #2f8f5b, #1f6b45); border-color: #134a30; }
+  .door.alt .leaf .num { background: #1f6b45; box-shadow: 0 0 0 2px #134a30; }
+  .door.alt .leaf .sub { background: #134a30; }
+
+  .door.open .leaf { transform: rotateY(-105deg); }
+  .door.locked { cursor: not-allowed; }
+  .door.locked .leaf { filter: saturate(.55) brightness(.72); }
+  .door.locked .leaf::after { content: "🔒"; position: absolute; top: 8px; right: 10px; font-size: 13px; opacity: .8; }
+  .door.rest .leaf { filter: saturate(.25) brightness(.6); }
+  .door.rest.locked .leaf::after { content: "🛷"; }
+  .door.today:not(.open) { animation: glow 1.8s ease-in-out infinite; }
+  @keyframes glow { 0%,100% { box-shadow: 0 0 0 0 rgba(242,193,78,.0); } 50% { box-shadow: 0 0 22px 4px rgba(242,193,78,.55); } }
+  .ribbon { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); z-index: 3;
+    background: var(--gold); color: #2b1d00; font-size: 11px; font-weight: 700; letter-spacing: .1em;
+    padding: 3px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+  .door.shake { animation: shake .4s; }
+  @keyframes shake { 20%,60% { transform: translateX(-5px) rotate(-1deg); } 40%,80% { transform: translateX(5px) rotate(1deg); } }
+  .seen-dot { position: absolute; bottom: 8px; right: 10px; font-size: 11px; color: var(--muted); }
+
+  /* ---------- intro: el calendario viene envuelto ---------- */
+  body.intro-on { overflow: hidden; }
+  #intro { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow: hidden; }
+  #intro .half {
+    position: absolute; top: 0; bottom: 0; width: 50.2%;
+    transition: transform 1.15s cubic-bezier(.7,0,.25,1);
+    background:
+      radial-gradient(circle at 25% 25%, rgba(255,255,255,.14) 0 2px, transparent 3px) 0 0 / 34px 34px,
+      radial-gradient(circle at 75% 75%, rgba(242,193,78,.25) 0 2px, transparent 3px) 0 0 / 34px 34px,
+      linear-gradient(160deg, #b83c3c, #7a2020);
+  }
+  #intro .half.left { left: 0; box-shadow: inset -12px 0 30px rgba(0,0,0,.25); }
+  #intro .half.right { right: 0; box-shadow: inset 12px 0 30px rgba(0,0,0,.25); }
+  #intro .half::before { content: ""; position: absolute; top: 0; bottom: 0; width: 22px; background: linear-gradient(90deg, #c9952f, #f6d57a, #c9952f); }
+  #intro .half.left::before { right: 0; }
+  #intro .half.right::before { left: 0; }
+  #intro .half::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 22px); height: 44px; background: linear-gradient(0deg, #c9952f, #f6d57a, #c9952f); }
+  #intro.opening .half.left { transform: translateX(-103%) rotate(-2deg); }
+  #intro.opening .half.right { transform: translateX(103%) rotate(2deg); }
+  .intro-center { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; transition: transform .6s cubic-bezier(.5,-0.4,.5,1), opacity .45s; }
+  #intro.opening .intro-center { transform: translateY(-60px) scale(1.2); opacity: 0; }
+  .bow { position: relative; width: 156px; height: 74px; margin-bottom: -18px; z-index: 1; animation: bowwiggle 2.6s ease-in-out infinite; }
+  .bow::before, .bow::after { content: ""; position: absolute; top: 6px; width: 70px; height: 52px; border: 14px solid #f2c14e; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,.25), inset 0 0 0 2px rgba(0,0,0,.08); }
+  .bow::before { left: 0; transform: rotate(-16deg); }
+  .bow::after { right: 0; transform: rotate(16deg); }
+  .bow span { position: absolute; left: 50%; top: 24px; width: 32px; height: 32px; transform: translateX(-50%); background: #dca435; border-radius: 10px; z-index: 1; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+  @keyframes bowwiggle { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-3deg) scale(1.03); } }
+  .gift-tag {
+    width: min(390px, calc(100vw - 32px)); background: var(--paper); color: var(--paper-ink); border-radius: 18px;
+    padding: 30px 26px 22px; text-align: center; transform: rotate(-1.5deg); box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .gift-tag .eyebrow { color: #a5731b; }
+  .tag-title { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 10vw, 50px); line-height: 1; margin: 8px 0 8px; }
+  .tag-title span { color: #c0392b; }
+  .gift-tag p { margin: 0 0 20px; color: var(--paper-muted); }
+  .enter {
+    font: 700 17px var(--body); background: #c0392b; color: #fff; border: 0; border-radius: 999px; padding: 15px 28px; cursor: pointer;
+    box-shadow: 0 6px 0 #7a2020, 0 10px 24px rgba(192,57,43,.4); animation: nudge 2.4s ease-in-out infinite; transition: transform .1s, box-shadow .1s;
+  }
+  .enter:active { transform: translateY(4px); box-shadow: 0 2px 0 #7a2020; }
+  .enter:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+  .enter-mute { display: block; margin: 14px auto 0; background: none; border: 0; color: var(--paper-muted); font: 500 13px var(--body); text-decoration: underline; cursor: pointer; }
+  .sound-hint { font-size: 12px; color: var(--paper-muted); margin-top: 10px; }
+
+  /* ---------- escena de abrir el regalo ---------- */
+  #reveal {
+    position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--c, #f2c14e) 32%, #0b1426) 0%, rgba(4,8,18,.95) 62%);
+    animation: fadein .3s ease-out; padding: 16px; text-align: center; overflow: hidden;
+  }
+  #reveal[hidden] { display: none; }
+  #reveal.leaving { animation: fadeout .35s ease-in forwards; }
+  @keyframes fadein { from { opacity: 0; } }
+  @keyframes fadeout { to { opacity: 0; } }
+  .rv-rays { position: absolute; left: 50%; top: 42%; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; transform: scale(0); opacity: 0; pointer-events: none; }
+  .rv-rays::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, rgba(255,240,200,.22) 0 7deg, transparent 7deg 20deg);
+    -webkit-mask: radial-gradient(circle, #000 0, transparent 62%); mask: radial-gradient(circle, #000 0, transparent 62%);
+    animation: spin 16s linear infinite; }
+  #reveal.opened .rv-rays { animation: raysin .7s .05s cubic-bezier(.2,1.3,.4,1) forwards; }
+  @keyframes raysin { to { transform: scale(1); opacity: 1; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .rv-meta { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); position: relative; }
+  .rv-stage { position: relative; width: 230px; height: 230px; margin-top: 64px; }
+  #reveal.opened .rv-box { outline: none !important; }
+  .rv-gift { position: absolute; inset: 0; cursor: pointer; transform-origin: 50% 100%; animation: idle 1.5s ease-in-out infinite; outline: none; }
+  .rv-gift:focus-visible .rv-box { outline: 3px solid var(--gold); outline-offset: 6px; }
+  @keyframes idle { 0%,100% { transform: rotate(0) scale(1); } 20% { transform: rotate(-4deg) scale(1.02); } 40% { transform: rotate(3deg); } 60% { transform: rotate(0) scale(1); } }
+  .rv-box, .rv-lid {
+    position: absolute; border-radius: 10px;
+    background:
+      linear-gradient(90deg, transparent 43%, #f2c14e 43% 57%, transparent 57%),
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,.18) 0 3px, transparent 4px) 0 0 / 26px 26px,
+      linear-gradient(160deg, color-mix(in srgb, var(--c, #d64545) 80%, white), color-mix(in srgb, var(--c, #d64545) 70%, black));
+  }
+  .rv-box { left: 12%; right: 12%; bottom: 0; height: 58%; z-index: 2; box-shadow: inset 0 14px 18px -10px rgba(0,0,0,.45), 0 18px 30px rgba(0,0,0,.4); }
+  .rv-lid { left: 6%; right: 6%; top: 30%; height: 17%; z-index: 3; box-shadow: 0 6px 10px rgba(0,0,0,.3); transform-origin: 20% 100%; }
+  .rv-lid .bow { position: absolute; left: 50%; top: -58px; width: 120px; height: 60px; margin: 0 0 0 -60px; animation: none; }
+  .rv-lid .bow::before, .rv-lid .bow::after { width: 54px; height: 40px; border-width: 11px; }
+  .rv-lid .bow span { top: 18px; width: 26px; height: 26px; }
+  .rv-emoji { position: absolute; left: 50%; top: 52%; font-size: 104px; line-height: 1; z-index: 1; transform: translate(-50%, 0) scale(.2); opacity: 0; filter: drop-shadow(0 8px 24px rgba(0,0,0,.45)); }
+  #reveal.shaking .rv-gift { animation: rvshake .1s linear infinite; }
+  #reveal.shaking .rv-stage { animation: grow .8s ease-in forwards; }
+  @keyframes rvshake { 0% { transform: translate(-3px, 0) rotate(-3deg); } 50% { transform: translate(3px, -2px) rotate(3deg); } 100% { transform: translate(-3px, 0) rotate(-3deg); } }
+  @keyframes grow { to { transform: scale(1.12); } }
+  #reveal.opened .rv-gift { animation: none; cursor: default; }
+  #reveal.opened .rv-stage { transform: scale(1.12); }
+  #reveal.opened .rv-lid { animation: lidoff .9s cubic-bezier(.25,.6,.35,1) forwards; }
+  @keyframes lidoff { 30% { transform: translate(10px, -90px) rotate(-14deg); } 100% { transform: translate(260px, -420px) rotate(80deg); opacity: 0; } }
+  #reveal.opened .rv-box { animation: boxsquash .5s ease-out; }
+  @keyframes boxsquash { 30% { transform: scale(1.08, .88); } 60% { transform: scale(.96, 1.05); } }
+  #reveal.opened .rv-emoji { animation: rise 1s .12s cubic-bezier(.2,1.5,.4,1) forwards, float 2.4s 1.2s ease-in-out infinite; }
+  @keyframes rise { to { transform: translate(-50%, -138%) scale(1.15); opacity: 1; } }
+  @keyframes float { 0%,100% { transform: translate(-50%, -138%) scale(1.15); } 50% { transform: translate(-50%, -150%) scale(1.15) rotate(4deg); } }
+  .rv-name { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 8vw, 54px); line-height: 1; position: relative; opacity: 0; transform: translateY(14px) scale(.9); }
+  #reveal.opened .rv-name { animation: up .6s .55s cubic-bezier(.3,1.5,.5,1) forwards; }
+  .rv-fam { position: relative; opacity: 0; }
+  #reveal.opened .rv-fam { animation: up .5s .85s ease-out forwards; }
+  .rv-fam .fam-badge { margin: 0; font-size: 13px; }
+  .rv-new { display: block; font-size: 13px; font-weight: 700; color: #ffe9b0; margin-top: 8px; }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  .rv-hint { position: relative; color: var(--muted); font-size: 14px; animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .45; } }
+  .rv-cta { position: relative; font: 700 15px var(--body); background: var(--paper); color: var(--paper-ink); border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; opacity: 0; pointer-events: none; }
+  #reveal.opened .rv-hint { display: none; }
+  #reveal.opened .rv-cta { animation: up .4s 1.2s ease-out forwards; pointer-events: auto; }
+
+  /* ---------- modal ---------- */
+  dialog {
+    width: min(620px, calc(100vw - 32px)); max-height: calc(100vh - 40px); border: 0; padding: 0;
+    border-radius: 20px; background: var(--paper); color: var(--paper-ink);
+    box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  }
+  dialog::backdrop { background: rgba(4,8,18,.72); backdrop-filter: blur(3px); }
+  dialog[open] { animation: pop .35s cubic-bezier(.3,1.4,.5,1); }
+  @keyframes pop { from { transform: translateY(16px) scale(.96); opacity: 0; } }
+  .m-top { padding: 26px 28px 18px; background: linear-gradient(160deg, color-mix(in srgb, var(--c, #f2c14e) 30%, var(--paper)), var(--paper)); border-radius: 20px 20px 0 0; position: relative; }
+  .m-close { position: absolute; top: 14px; right: 14px; border: 0; background: rgba(0,0,0,.07); width: 36px; height: 36px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--paper-ink); }
+  .m-meta { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-muted); }
+  .m-title { display: flex; align-items: center; gap: 12px; margin: 8px 0 6px; }
+  .m-title .emoji { font-size: 40px; }
+  .m-title h2 { font-family: var(--display); font-weight: 800; font-size: 34px; margin: 0; line-height: 1; }
+  .m-tagline { font-size: 17px; margin: 0; line-height: 1.4; }
+  .m-body { padding: 6px 28px 26px; }
+  .m-body h3 { font-family: var(--display); font-size: 16px; margin: 18px 0 8px; }
+  .m-body ul { margin: 0; padding-left: 20px; line-height: 1.55; }
+  .m-body li { margin-bottom: 4px; }
+  .m-body p { margin: 0; line-height: 1.55; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .tag { font-size: 12px; font-weight: 600; background: rgba(27,34,51,.08); padding: 4px 10px; border-radius: 999px; }
+  .tag.lic { background: #e8f3ec; color: #1f6b45; }
+  pre { background: #1b2233; color: #f3efe6; padding: 12px 14px; border-radius: 10px; overflow-x: auto; font-size: 13px; margin: 0; }
+  .m-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .m-actions a, .m-actions button {
+    font: 600 14px var(--body); text-decoration: none; border-radius: 999px; padding: 10px 16px; cursor: pointer;
+    border: 1px solid rgba(27,34,51,.2); background: transparent; color: var(--paper-ink);
+  }
+  .m-actions a.primary { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); opacity: 0; z-index: 50;
+    background: var(--paper); color: var(--paper-ink); font-weight: 600; font-size: 14px;
+    padding: 10px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: all .3s; pointer-events: none; }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+  /* ---------- colección ---------- */
+  .album { margin-top: 22px; text-align: left; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-radius: var(--radius); padding: 14px; }
+  .album h2 { font-family: var(--display); font-size: 17px; margin: 0 0 2px; }
+  .album .sub { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+  .fams { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .fam { position: relative; aspect-ratio: 1; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    background: color-mix(in srgb, var(--fc) 22%, #0b1426); border: 1px solid color-mix(in srgb, var(--fc) 55%, transparent); }
+  .fam .i { font-size: 22px; line-height: 1; }
+  .fam .l { font-size: 9.5px; font-weight: 600; text-align: center; line-height: 1.1; padding: 0 3px; }
+  .fam .c { position: absolute; top: -6px; right: -6px; background: var(--fc); color: #10151f; font-size: 11px; font-weight: 800; min-width: 20px; height: 20px; border-radius: 10px; display: grid; place-items: center; padding: 0 5px; }
+  .fam.empty { background: rgba(255,255,255,.03); border: 1px dashed rgba(255,255,255,.18); }
+  .fam.empty .i { filter: grayscale(1) brightness(.5); opacity: .5; }
+  .fam.empty .l { color: var(--muted); opacity: .6; }
+  .fam.pop { animation: fampop .8s cubic-bezier(.3,1.8,.5,1); }
+  @keyframes fampop { 0% { transform: scale(.6); } 60% { transform: scale(1.18); } 100% { transform: none; } }
+
+  .fam-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: color-mix(in srgb, var(--fc) 25%, white); color: #10151f; border: 1px solid color-mix(in srgb, var(--fc) 70%, black); margin-top: 10px; }
+  .reveal-banner { display: none; margin: 0 0 10px; font-weight: 700; font-size: 13px; color: #7a4b00; background: #ffe9b0; border-radius: 999px; padding: 6px 12px; width: fit-content; }
+  dialog.reveal .reveal-banner { display: block; animation: pop .5s .35s both; }
+  dialog.reveal[open] { animation: flipin .75s cubic-bezier(.2,1.2,.4,1); }
+  @keyframes flipin { 0% { transform: perspective(900px) rotateY(80deg) scale(.7); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  dialog.reveal .m-title .emoji { animation: bigpop .7s .2s cubic-bezier(.3,1.8,.5,1) both; display: inline-block; }
+  @keyframes bigpop { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
+  dialog.reveal .m-top::after { content: ""; position: absolute; inset: 0; border-radius: 20px 20px 0 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.75) 50%, transparent 70%); background-size: 250% 100%; animation: shimmer 1.1s .4s both; }
+  @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 70; }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 20px 16px 48px; }
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .leaf .num { font-size: 30px; min-width: 48px; }
+    .inside .emoji { font-size: 26px; }
+    .inside .name { font-size: 13px; }
+    .m-top, .m-body { padding-left: 20px; padding-right: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Calendario de Adviento · Edición 2026</div>
+      <h1>Adviento <span>Tech</span></h1>
+      <p class="lede">Una tecnología por día hasta Navidad: librerías open source, herramientas y tendencias afines a lo que construimos. Abre la puerta del día 🎁</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="controls">
+      <button class="btn nudge" id="musicBtn" aria-pressed="false">🎵 Villancico</button>
+      <button class="btn" id="fxBtn" aria-pressed="true">🔔 Sonidos</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="tree-card" aria-label="Árbol: cada tecnología descubierta cuelga como adorno">
+      <svg id="tree" viewBox="0 0 300 430" role="img" aria-label="Árbol de Navidad"></svg>
+      <div class="tree-caption" id="treeCaption"></div>
+      <div class="album" aria-label="Tu colección">
+        <h2>Tu colección</h2>
+        <div class="sub" id="albumSub"></div>
+        <div class="fams" id="fams"></div>
+      </div>
+    </section>
+
+    <section aria-label="Puertas del calendario">
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="modal" aria-labelledby="mName">
+  <div class="m-top">
+    <button class="m-close" id="mClose" aria-label="Cerrar">✕</button>
+    <div class="reveal-banner" id="mBanner"></div>
+    <div class="m-meta" id="mMeta"></div>
+    <div class="m-title"><span class="emoji" id="mEmoji"></span><h2 id="mName"></h2></div>
+    <p class="m-tagline" id="mTagline"></p>
+    <span class="fam-badge" id="mFam"></span>
+  </div>
+  <div class="m-body" id="mBody"></div>
+</dialog>
+
+<div id="reveal" hidden role="dialog" aria-modal="true" aria-label="Abrir regalo">
+  <div class="rv-rays"></div>
+  <div class="rv-meta" id="rvMeta"></div>
+  <div class="rv-stage">
+    <div class="rv-emoji" id="rvEmoji"></div>
+    <div class="rv-gift" id="rvGift" tabindex="0" role="button" aria-label="Abrir el regalo">
+      <div class="rv-lid"><div class="bow"><span></span></div></div>
+      <div class="rv-box"></div>
+    </div>
+  </div>
+  <div class="rv-name" id="rvName"></div>
+  <div class="rv-fam" id="rvFam"></div>
+  <div class="rv-hint">Toca el regalo para abrirlo</div>
+  <button class="rv-cta" id="rvCta">Ver la carta →</button>
+</div>
+
+<div id="intro">
+  <div class="half left"></div>
+  <div class="half right"></div>
+  <div class="intro-center">
+    <div class="bow"><span></span></div>
+    <div class="gift-tag">
+      <div class="eyebrow">Calendario de Adviento · 2026</div>
+      <div class="tag-title">Adviento <span>Tech</span></div>
+      <p>Un regalo tech por día hasta Navidad</p>
+      <button class="enter" id="enterBtn" autofocus>🎁 Abrir el calendario</button>
+      <div class="sound-hint">🔊 con villancico de fondo</div>
+      <button class="enter-mute" id="enterMute">entrar sin sonido</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   📦 LAS TECNOLOGÍAS — agrega una entrada por día aquí.
+   - Sube solo los regalos ya publicados: lo que está aquí se ve en el
+     código fuente.
+   - fecha: 'AAAA-MM-DD'.
+   - familia: una clave de FAMILIAS (más abajo). Es lo que se colecciona.
+   - color: tiñe el adorno del árbol y la tarjeta.
+   - pruebalo: comando opcional para probarla en 5 minutos.
+   Plantilla:
+   {
+     fecha: '2026-12-02',
+     nombre: '',
+     familia: 'lib',
+     emoji: '✨',
+     color: '#f2c14e',
+     tagline: '',
+     queEs: ['', '', ''],
+     porQue: '',
+     pruebalo: '',
+     tags: [],
+     sitio: '',
+     repo: '',
+     licencia: '',
+   },
+   ===================================================================== */
+const TECHS = [
+  {
+    fecha: '2026-11-30',
+    nombre: 'Monoscope',
+    familia: 'obs',
+    emoji: '🔭',
+    color: '#4fd1c5',
+    tagline: 'Observabilidad con un AI SRE incluido.',
+    queEs: [
+      'Junta errores, logs, trazas, métricas, session replays, uptime y observabilidad de LLMs, con cada evento amarrado al request que lo causó. Recibe OpenTelemetry.',
+      'Un AI SRE investiga los incidentes: lee el request que falló y los deploys recientes, y abre PRs con propuestas de fix. Además corre "Routines" programadas (cada 5 min, después de cada deploy, de noche).',
+      'Guarda todos los requests y responses sin muestreo, como Parquet/Delta Lake en tu propio bucket S3, consultable con DuckDB o SQL. El SDK puede redactar campos antes de que salgan de la app.',
+      'Trae CLI, skills para Claude Code y Codex, y un servidor MCP para que los agentes de código consulten datos de producción.',
+    ],
+    porQue: 'En pagos, poder seguir cada request de punta a punta sin muestreo y con los datos en nuestro propio storage es oro. Y la idea de darles a los agentes acceso a producción por MCP muestra hacia dónde va el debugging. Ojo: es AGPL-3.0, conviene revisarlo antes de embeberlo.',
+    pruebalo: '',
+    tags: ['observabilidad', 'OpenTelemetry', 'AI SRE', 'MCP', 'DuckDB'],
+    sitio: 'https://monoscopehq.com/',
+    repo: 'https://github.com/monoscope-tech/monoscope',
+    licencia: 'AGPL-3.0',
+  },
+  {
+    fecha: '2026-12-01',
+    nombre: 'Paperclip',
+    familia: 'ia',
+    emoji: '📎',
+    color: '#9f7aea',
+    tagline: 'Gestiona objetivos de negocio, no pull requests: un equipo de agentes de IA organizado como empresa.',
+    queEs: [
+      'Organiza agentes en un organigrama con roles y jefaturas. Funciona con cualquier runtime vía adapters: Claude, Codex, Cursor, OpenCode, Gemini y otros.',
+      'Asigna trabajo con un sistema de tickets que tiene audit log append-only y trazado completo de tool calls. Cada tarea se conecta a objetivos de empresa, proyecto y agente.',
+      'Los agentes se activan con "heartbeats" programados, al asignarles una tarea o al mencionarlos con @. Lleva el costo de cada agente, con presupuesto mensual: avisa al 80% y lo pausa al 100%.',
+      'Gobernanza: el humano es el directorio, aprueba contrataciones y estrategia, y puede pausar, reasignar o despedir agentes. Soporta varias empresas aisladas en un mismo despliegue.',
+    ],
+    porQue: 'Mientras pasamos de "un agente que me ayuda" a "varios agentes trabajando", los problemas de fondo son de gestión: presupuesto, trazabilidad, quién aprueba qué. Paperclip es una buena referencia de cómo resolver eso, y es MIT y self-hosted.',
+    pruebalo: 'npx paperclipai onboard --yes',
+    tags: ['agentes', 'orquestación', 'governance', 'Node.js', 'self-hosted'],
+    sitio: 'https://paperclip.ing/',
+    repo: 'https://github.com/paperclipai/paperclip',
+    licencia: 'MIT',
+  },
+];
+
+/* ---------- familias coleccionables ---------- */
+const FAMILIAS = {
+  ia:    { label: 'IA & Agentes',     icon: '🤖', color: '#9f7aea' },
+  obs:   { label: 'Observabilidad',   icon: '🔭', color: '#4fd1c5' },
+  lib:   { label: 'Librería',         icon: '📚', color: '#f6ad55' },
+  dev:   { label: 'DevTools',         icon: '🛠️', color: '#63b3ed' },
+  front: { label: 'Frontend & UI',    icon: '🎨', color: '#f687b3' },
+  data:  { label: 'Datos',            icon: '🗄️', color: '#68d391' },
+  infra: { label: 'Infra & Cloud',    icon: '☁️', color: '#a0aec0' },
+  sec:   { label: 'Seguridad',        icon: '🔐', color: '#fc8181' },
+  arch:  { label: 'Arquitectura',     icon: '🧩', color: '#f2c14e' },
+  trend: { label: 'Trend',            icon: '📈', color: '#ed64a6' },
+  test:  { label: 'Testing & QA',     icon: '🧪', color: '#b794f4' },
+  fun:   { label: 'Joyita rara',      icon: '💎', color: '#81e6d9' },
+};
+
+/* ---------- configuración del calendario ---------- */
+const INICIO = '2026-11-30';
+const FIN = '2026-12-24';
+const NAVIDAD = '2026-12-25';
+const FERIADOS = ['2026-12-08']; // Inmaculada Concepción (Chile)
+
+/* ===================================================================== */
+const $ = (s) => document.querySelector(s);
+const pad = (n) => String(n).padStart(2, '0');
+const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseKey = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const DIAS_L = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+// ?hoy=2026-12-10 para probar cómo se ve otro día
+const override = new URLSearchParams(location.search).get('hoy');
+const HOY = override && /^\d{4}-\d{2}-\d{2}$/.test(override) ? override : keyOf(new Date());
+
+const sorted = [...TECHS].sort((a, b) => a.fecha.localeCompare(b.fecha));
+const byDate = Object.fromEntries(sorted.map((t) => [t.fecha, t]));
+const unlocked = sorted.filter((t) => t.fecha <= HOY);
+const seqOf = (t) => sorted.indexOf(t) + 1;
+
+const store = {
+  get(k, def) { try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch { return def; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+const seen = new Set(store.get('adviento-vistas', []));
+const markSeen = (k) => { seen.add(k); store.set('adviento-vistas', [...seen]); };
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- días ---------- */
+const days = [];
+for (let d = parseKey(INICIO); keyOf(d) <= FIN; d.setDate(d.getDate() + 1)) days.push(new Date(d));
+const isRest = (d) => d.getDay() === 0 || d.getDay() === 6 || FERIADOS.includes(keyOf(d));
+
+/* ---------- stats ---------- */
+function renderStats() {
+  const left = Math.round((parseKey(NAVIDAD) - parseKey(HOY)) / 864e5);
+  const navidad = left > 0 ? `<span><b>${left}</b> ${left === 1 ? 'día' : 'días'} para Navidad</span>` : `<span><b>¡Feliz Navidad!</b> 🎅</span>`;
+  $('#stats').innerHTML = `
+    <span><b>${unlocked.length}</b> tecnologías descubiertas</span>
+    <span><b>${[...seen].filter((k) => byDate[k] && k <= HOY).length}</b> abiertas por ti</span>
+    ${navidad}`;
+}
+
+/* ---------- puertas ---------- */
+function renderGrid() {
+  const grid = $('#grid');
+  grid.innerHTML = '';
+  days.forEach((d, i) => {
+    const k = keyOf(d);
+    const t = byDate[k];
+    const future = k > HOY;
+    const rest = isRest(d);
+    const btn = document.createElement('button');
+    btn.className = 'door' + (i % 3 === 1 ? ' alt' : '');
+    btn.dataset.key = k;
+    if (k === HOY) btn.classList.add('today');
+    if (rest) btn.classList.add('rest');
+    if (future) btn.classList.add('locked');
+    if (!future && t && seen.has(k)) btn.classList.add('open');
+    if (!future && !t && rest) btn.classList.add('open');
+
+    const label = `${d.getDate()} ${MESES[d.getMonth()]}`;
+    let inside;
+    if (t && !future) {
+      btn.style.setProperty('--c', t.color);
+      inside = `<span class="emoji">${esc(t.emoji)}</span><span class="name">${esc(t.nombre)}</span><span class="date">${label}</span>`;
+      btn.setAttribute('aria-label', `${label}: ${t.nombre}`);
+    } else if (rest && !future) {
+      inside = `<span class="emoji">☕</span><span class="name">Descanso</span><span class="date">${label}</span>`;
+      btn.setAttribute('aria-label', `${label}: descanso`);
+    } else {
+      inside = `<span class="emoji">🎁</span><span class="name">Envolviendo…</span><span class="date">${label}</span>`;
+      btn.setAttribute('aria-label', future ? `${label}: se abre ese día` : `${label}: aún no publicada`);
+    }
+    const sub = k === INICIO ? 'Prólogo' : (rest ? (FERIADOS.includes(k) ? 'Feriado' : DIAS[d.getDay()]) : DIAS[d.getDay()]);
+    btn.innerHTML = `
+      ${k === HOY ? '<span class="ribbon">HOY</span>' : ''}
+      <div class="inside">${inside}</div>
+      <div class="leaf"><span class="num">${d.getDate()}</span><span class="sub">${sub}</span></div>
+      ${t && !future && seen.has(k) ? '<span class="seen-dot">✓ vista</span>' : ''}`;
+    btn.addEventListener('click', () => onDoor(btn, d, t, future, rest));
+    grid.appendChild(btn);
+  });
+}
+
+function onDoor(btn, d, t, future, rest) {
+  const k = keyOf(d);
+  if (future) {
+    btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+    sfx.locked();
+    const n = Math.round((d - parseKey(HOY)) / 864e5);
+    toast(rest ? `🛷 ${DIAS_L[d.getDay()]}: día de descanso` : `🔒 Se abre en ${n} ${n === 1 ? 'día' : 'días'}, paciencia elfo`);
+    return;
+  }
+  if (!t) {
+    if (rest) { toast('☕ Día de descanso. ¡Recarga energías!'); return; }
+    sfx.locked(); toast('🎁 Todavía la estoy envolviendo… vuelve en un rato');
+    return;
+  }
+  const firstTime = !seen.has(k);
+  if (firstTime) {
+    btn.classList.add('open');
+    sfx.door();
+    setTimeout(() => showReveal(t, btn), 420);
+  } else {
+    sfx.tap();
+    openModal(t);
+  }
+}
+function finishSeen(k) {
+  const isNew = !seen.has(k);
+  markSeen(k);
+  if (isNew) { renderStats(); renderTree(k); renderCollection(byDate[k]?.familia); const b = document.querySelector(`.door[data-key="${k}"]`); if (b && !b.querySelector('.seen-dot')) b.insertAdjacentHTML('beforeend', '<span class="seen-dot">✓ vista</span>'); }
+}
+
+/* ---------- modal ---------- */
+function openModal(t, opts = {}) {
+  const d = parseKey(t.fecha);
+  const m = $('#modal');
+  m.style.setProperty('--c', t.color);
+  m.classList.toggle('reveal', !!opts.reveal);
+  const fam = FAMILIAS[t.familia];
+  $('#mBanner').textContent = opts.newFamily && fam ? `✨ ¡Familia nueva desbloqueada: ${fam.label}!` : '✨ ¡Nueva carta para tu colección!';
+  const fb = $('#mFam');
+  fb.style.display = fam ? '' : 'none';
+  if (fam) { fb.style.setProperty('--fc', fam.color); fb.textContent = `${fam.icon} ${fam.label}`; }
+  $('#mMeta').textContent = `Tech #${seqOf(t)} · ${DIAS_L[d.getDay()]} ${d.getDate()} de ${MESES_L[d.getMonth()]}`;
+  $('#mEmoji').textContent = t.emoji;
+  $('#mName').textContent = t.nombre;
+  $('#mTagline').textContent = t.tagline;
+  $('#mBody').innerHTML = `
+    ${t.queEs?.length ? `<h3>Qué es</h3><ul>${t.queEs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${t.porQue ? `<h3>Por qué nos interesa</h3><p>${esc(t.porQue)}</p>` : ''}
+    ${t.pruebalo ? `<h3>Pruébala en 5 minutos</h3><pre><code>${esc(t.pruebalo)}</code></pre>` : ''}
+    <div class="tags">
+      ${t.licencia ? `<span class="tag lic">⚖️ ${esc(t.licencia)}</span>` : ''}
+      ${(t.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`).join('')}
+    </div>
+    <div class="m-actions">
+      ${t.sitio ? `<a class="primary" href="${esc(t.sitio)}" target="_blank" rel="noopener">Visitar sitio ↗</a>` : ''}
+      ${t.repo ? `<a href="${esc(t.repo)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+      <button id="copyLink">🔗 Copiar link de este día</button>
+    </div>`;
+  $('#copyLink').addEventListener('click', () => copyLink(t.fecha));
+  history.replaceState(null, '', '#' + t.fecha);
+  if (!m.open) m.showModal();
+}
+function closeModal() { $('#modal').close(); }
+$('#mClose').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+$('#modal').addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+
+async function copyLink(k) {
+  const url = location.href.split('#')[0] + '#' + k;
+  try { await navigator.clipboard.writeText(url); toast('🔗 Link copiado'); }
+  catch { prompt('Copia este link:', url); }
+}
+
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+/* ---------- colección ---------- */
+const collected = () => sorted.filter((t) => t.fecha <= HOY && seen.has(t.fecha));
+function isNewFamily(t) { return !!t.familia && !collected().some((x) => x.familia === t.familia); }
+function renderCollection(popFam) {
+  const mine = collected();
+  const counts = {};
+  mine.forEach((t) => { counts[t.familia] = (counts[t.familia] || 0) + 1; });
+  const famKeys = Object.keys(FAMILIAS);
+  const got = famKeys.filter((f) => counts[f]).length;
+  $('#albumSub').textContent = `${mine.length} ${mine.length === 1 ? 'carta' : 'cartas'} · ${got} de ${famKeys.length} familias`;
+  $('#fams').innerHTML = famKeys.map((f) => {
+    const F = FAMILIAS[f], n = counts[f] || 0;
+    return n
+      ? `<div class="fam${f === popFam ? ' pop' : ''}" style="--fc:${F.color}" title="${esc(F.label)}: ${n}"><span class="i">${F.icon}</span><span class="l">${esc(F.label)}</span><span class="c">${n}</span></div>`
+      : `<div class="fam empty" style="--fc:${F.color}" title="Familia por descubrir"><span class="i">${F.icon}</span><span class="l">?</span></div>`;
+  }).join('');
+}
+
+/* ---------- escena: abrir el regalo ---------- */
+const rv = { el: $('#reveal'), t: null, door: null, state: 'idle', newFamily: false, timer: null };
+function showReveal(t, door) {
+  Object.assign(rv, { t, door, state: 'ready', newFamily: isNewFamily(t) });
+  const d = parseKey(t.fecha);
+  const fam = FAMILIAS[t.familia];
+  rv.el.style.setProperty('--c', t.color);
+  $('#rvMeta').textContent = `Regalo #${seqOf(t)} · ${d.getDate()} de ${MESES_L[d.getMonth()]}`;
+  $('#rvEmoji').textContent = t.emoji;
+  $('#rvName').textContent = t.nombre;
+  $('#rvFam').innerHTML = fam
+    ? `<span class="fam-badge" style="--fc:${fam.color}">${fam.icon} ${esc(fam.label)}</span>${rv.newFamily ? '<span class="rv-new">✨ ¡Familia nueva para tu colección!</span>' : ''}`
+    : '';
+  rv.el.classList.remove('shaking', 'opened', 'leaving');
+  rv.el.hidden = false;
+  duck(true);
+  $('#rvGift').focus({ preventScroll: true });
+}
+function openGift() {
+  if (rv.state !== 'ready') return;
+  rv.state = 'shaking';
+  rv.el.classList.add('shaking');
+  sfx.suspense(0.85);
+  setTimeout(() => {
+    rv.el.classList.remove('shaking');
+    rv.el.classList.add('opened');
+    rv.state = 'opened';
+    sfx.burst();
+    const r = $('#rvGift').getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height * .45;
+    confetti(cx, cy, rv.t.color, 220);
+    setTimeout(() => { if (rv.state === 'opened') { confetti(innerWidth * .15, innerHeight * .9, '#f2c14e', 80, -1); confetti(innerWidth * .85, innerHeight * .9, rv.t.color, 80, 1); } }, 380);
+    finishSeen(rv.t.fecha);
+    rv.timer = setTimeout(endReveal, 4200);
+  }, 850);
+}
+function endReveal() {
+  if (rv.state === 'idle' || rv.state === 'leaving') return;
+  clearTimeout(rv.timer);
+  const opened = rv.state === 'opened';
+  rv.state = 'leaving';
+  rv.el.classList.add('leaving');
+  duck(false);
+  setTimeout(() => {
+    rv.el.hidden = true; rv.state = 'idle';
+    if (opened) openModal(rv.t, { reveal: true, newFamily: rv.newFamily });
+    else rv.door?.classList.remove('open'); // cerró sin abrir: la puerta vuelve a cerrarse
+  }, 330);
+}
+$('#rvGift').addEventListener('click', (e) => { e.stopPropagation(); openGift(); });
+$('#rvGift').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGift(); } });
+$('#rvCta').addEventListener('click', (e) => { e.stopPropagation(); endReveal(); });
+rv.el.addEventListener('click', () => { if (rv.state === 'opened') endReveal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !rv.el.hidden) endReveal(); });
+
+/* ---------- confeti ---------- */
+let confettiParts = [], confettiRunning = false;
+function confetti(x, y, color, count = 140, dir = 0) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('#confetti'), g = c.getContext('2d'), dpr = devicePixelRatio || 1;
+  if (!confettiRunning) { c.width = innerWidth * dpr; c.height = innerHeight * dpr; c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'; }
+  const colors = [color, '#f2c14e', '#d64545', '#2f8f5b', '#ffffff', '#7ee0ff'];
+  for (let i = 0; i < count; i++) {
+    // dir 0: explosión en todas direcciones; -1 / 1: cañón desde una esquina hacia el centro
+    const a = dir ? (-Math.PI / 2 + dir * (0.25 + Math.random() * 0.45)) : Math.random() * Math.PI * 2;
+    const s = dir ? 12 + Math.random() * 10 : 4 + Math.random() * 10;
+    confettiParts.push({ x: x * dpr, y: y * dpr, vx: Math.cos(a) * s * dpr, vy: (Math.sin(a) * s - (dir ? 0 : 7)) * dpr, w: (4 + Math.random() * 5) * dpr, h: (6 + Math.random() * 8) * dpr,
+      rot: Math.random() * 6, vr: (Math.random() - .5) * .4, c: colors[i % colors.length], life: 1 });
+  }
+  if (confettiRunning) return;
+  confettiRunning = true;
+  (function frame() {
+    g.clearRect(0, 0, c.width, c.height);
+    confettiParts.forEach((p) => {
+      p.vy += .32 * dpr; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= .009;
+      g.save(); g.globalAlpha = Math.max(0, p.life); g.translate(p.x, p.y); g.rotate(p.rot);
+      g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.rot * 2))); g.restore();
+    });
+    confettiParts = confettiParts.filter((p) => p.life > 0 && p.y < c.height + 40);
+    if (confettiParts.length) requestAnimationFrame(frame); else { g.clearRect(0, 0, c.width, c.height); confettiRunning = false; }
+  })();
+}
+
+/* ---------- árbol ---------- */
+function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function halfWidth(y) {
+  const w = [];
+  if (y >= 38 && y <= 150) w.push(72 * (y - 38) / 112);
+  if (y >= 92 && y <= 252) w.push(108 * (y - 92) / 160);
+  if (y >= 170 && y <= 342) w.push(140 * (y - 170) / 172);
+  return Math.max(0, ...w);
+}
+const SLOTS = (() => {
+  const rows = [[100, 1], [138, 2], [185, 3], [222, 3], [248, 4], [280, 4], [308, 4], [332, 4]];
+  const pts = [];
+  rows.forEach(([y, n], r) => {
+    const u = halfWidth(y) * 0.72;
+    for (let i = 0; i < n; i++) {
+      const x = n === 1 ? 150 : 150 - u + (2 * u * i) / (n - 1);
+      pts.push([x + (r % 2 ? 4 : -4), y]);
+    }
+  });
+  const rand = rng(2026);
+  for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [pts[i], pts[j]] = [pts[j], pts[i]]; }
+  return pts;
+})();
+
+function renderTree(newKey) {
+  const svg = $('#tree');
+  const rand = rng(1225);
+  const lightColors = ['#f2c14e', '#ff6b6b', '#7ee0ff', '#ffffff', '#b8f28c'];
+  let lights = '';
+  for (let i = 0; i < 46; i++) {
+    const y = 62 + rand() * 272;
+    const w = halfWidth(y) * 0.88;
+    const x = 150 + (rand() * 2 - 1) * w;
+    const c = lightColors[i % lightColors.length];
+    lights += `<circle class="light" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${c}" style="animation-delay:${(rand() * 1.8).toFixed(2)}s;filter:drop-shadow(0 0 3px ${c})"/>`;
+  }
+  const garlands = [[70, 128], [150, 240], [230, 320]].map(([y1, y2], i) => {
+    const w1 = halfWidth(y1) * .95, w2 = halfWidth(y2) * .95;
+    return `<path d="M${150 - w1} ${y1} Q150 ${y2 + 18} ${150 + w2} ${y2}" fill="none" stroke="rgba(242,193,78,.55)" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`;
+  }).join('');
+
+  const shown = unlocked.filter((t) => seen.has(t.fecha));
+  const orns = shown.map((t) => {
+    const idx = sorted.indexOf(t) % SLOTS.length;
+    const [x, y] = SLOTS[idx];
+    const isNew = t.fecha === newKey;
+    return `<g class="orn${isNew ? ' new' : ''}" data-key="${t.fecha}" tabindex="0" role="button" aria-label="${esc(t.nombre)}">
+      <title>${esc(t.nombre)}</title>
+      <line x1="${x}" y1="${y - 13}" x2="${x}" y2="${y - 8}" stroke="#d9c58f" stroke-width="1.2"/>
+      <rect x="${x - 2.5}" y="${y - 10}" width="5" height="3" rx="1" fill="${'#d9c58f'}"/>
+      <circle cx="${x}" cy="${y}" r="9" fill="${esc(t.color)}" stroke="rgba(0,0,0,.25)"/>
+      <circle cx="${x - 3}" cy="${y - 3}" r="2.6" fill="rgba(255,255,255,.65)"/>
+      <text x="${x}" y="${y + 3.5}" font-size="9" text-anchor="middle">${esc(t.emoji)}</text>
+    </g>`;
+  }).join('');
+
+  const total = days.filter((d) => !isRest(d)).length;
+  const glow = Math.min(1, 0.25 + shown.length / total);
+  const xmas = HOY >= FIN;
+
+  svg.innerHTML = `
+    <defs>
+      <radialGradient id="starGlow"><stop offset="0" stop-color="#fff3c4" stop-opacity="${glow}"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>
+      <linearGradient id="t1" x1="0" x2="1"><stop offset="0" stop-color="var(--tree-3)"/><stop offset=".55" stop-color="var(--tree)"/><stop offset="1" stop-color="var(--tree-2)"/></linearGradient>
+    </defs>
+    <ellipse cx="150" cy="402" rx="128" ry="12" fill="rgba(255,255,255,.12)"/>
+    <rect x="133" y="340" width="34" height="48" rx="4" fill="#6b4226"/>
+    <path d="M150 170 L290 342 Q150 368 10 342 Z" fill="url(#t1)"/>
+    <path d="M150 92 L258 252 Q150 274 42 252 Z" fill="url(#t1)"/>
+    <path d="M150 38 L222 150 Q150 168 78 150 Z" fill="url(#t1)"/>
+    ${garlands}
+    ${lights}
+    ${orns}
+    <g>
+      <rect x="52" y="364" width="44" height="34" rx="3" fill="#d64545"/><rect x="71" y="364" width="6" height="34" fill="#f2c14e"/><rect x="52" y="376" width="44" height="6" fill="#f2c14e"/>
+      <rect x="196" y="370" width="54" height="28" rx="3" fill="#4a7fd6"/><rect x="220" y="370" width="6" height="28" fill="#fff"/><rect x="196" y="380" width="54" height="5" fill="#fff"/>
+      <rect x="104" y="378" width="28" height="20" rx="3" fill="#9f7aea"/><rect x="115" y="378" width="5" height="20" fill="#f2c14e"/>
+    </g>
+    <circle cx="150" cy="30" r="${xmas ? 46 : 34}" fill="url(#starGlow)"/>
+    <path class="star" d="M150 10 L156 24 L171 25 L159 34 L163 49 L150 41 L137 49 L141 34 L129 25 L144 24 Z" fill="#f2c14e" stroke="#fff3c4" stroke-width="1"/>`;
+
+  svg.querySelectorAll('.orn').forEach((g) => {
+    const open = () => { const t = byDate[g.dataset.key]; if (t) { sfx.tap(); openModal(t); } };
+    g.addEventListener('click', open);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+
+  const pending = unlocked.length - shown.length;
+  $('#treeCaption').textContent = shown.length
+    ? `${shown.length} ${shown.length === 1 ? 'adorno' : 'adornos'} en el árbol${pending ? ` · ${pending} por colgar: abre sus puertas` : ''}`
+    : 'Abre una puerta para colgar tu primer adorno';
+}
+
+/* ---------- sonido (Web Audio, todo sintetizado) ---------- */
+let ctx, master, fxBus, noiseBuf;
+function audio() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = ctx.createDynamicsCompressor();
+    master = ctx.createGain(); master.gain.value = 0.55;
+    master.connect(comp); comp.connect(ctx.destination);
+    fxBus = ctx.createGain(); fxBus.connect(master);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const ch = noiseBuf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+  }
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+function bell(dest, f, t, dur = 1.2, vol = 0.18) {
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  g.connect(dest);
+  [[1, 1], [2.01, 0.35], [3.02, 0.12]].forEach(([mult, amp]) => {
+    const o = ctx.createOscillator(); const og = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = f * mult; og.gain.value = amp;
+    o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + 0.05);
+  });
+}
+function jingle(dest, t, vol = 0.05) {
+  const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7000;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+  src.connect(hp); hp.connect(g); g.connect(dest);
+  src.start(t, Math.random() * 0.5); src.stop(t + 0.16);
+}
+function bass(dest, f, t, dur) {
+  const o = ctx.createOscillator(); const g = ctx.createGain();
+  o.type = 'triangle'; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
+}
+
+function noise(dest, t, dur, { type = 'bandpass', f0 = 2000, f1 = f0, q = 1, vol = 0.1, attack = 0.005 } = {}) {
+  const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+  const flt = ctx.createBiquadFilter(); flt.type = type; flt.Q.value = q;
+  flt.frequency.setValueAtTime(f0, t); flt.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(flt); flt.connect(g); g.connect(dest);
+  src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.05);
+}
+function chordPad(dest, freqs, t, dur, vol = 0.045) {
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2800;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.12); g.gain.setValueAtTime(vol, t + dur * 0.45); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  lp.connect(g); g.connect(dest);
+  freqs.forEach((f) => [-6, 6].forEach((cents) => {
+    const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.detune.value = cents;
+    o.connect(lp); o.start(t); o.stop(t + dur + 0.05);
+  }));
+}
+const PENTA = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3, 2637, 3136];
+
+const fxOn = () => $('#fxBtn').getAttribute('aria-pressed') === 'true';
+const sfx = {
+  // la puerta del calendario se abre
+  door() { if (!fxOn()) return; audio(); const t = ctx.currentTime + 0.01; noise(fxBus, t, 0.25, { f0: 900, f1: 2400, q: 2, vol: 0.05 }); bell(fxBus, 784, t + 0.05, 0.5, 0.07); bell(fxBus, 1046.5, t + 0.13, 0.7, 0.07); },
+  // suspenso: papel crujiendo, cascabeles que aceleran y un "riser" que sube
+  suspense(dur) {
+    if (!fxOn()) return; audio(); const t = ctx.currentTime + 0.01;
+    noise(fxBus, t, dur + 0.05, { f0: 400, f1: 6000, q: 1.2, vol: 0.09, attack: dur * 0.9 });
+    for (let i = 0; i < 14; i++) noise(fxBus, t + Math.random() * dur, 0.04 + Math.random() * 0.05, { f0: 2500 + Math.random() * 2500, q: 3, vol: 0.07 });
+    let x = 0, gap = 0.14; while (x < dur) { jingle(fxBus, t + x, 0.03 + 0.05 * (x / dur)); x += gap; gap = Math.max(0.035, gap * 0.82); }
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(880, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + dur); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.05);
+    o.connect(g); g.connect(fxBus); o.start(t); o.stop(t + dur + 0.1);
+  },
+  // ¡pop! + arpegio mágico + acorde + brillitos
+  burst() {
+    if (!fxOn()) return; audio(); const t = ctx.currentTime + 0.005;
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.28);
+    g.gain.setValueAtTime(0.4, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+    o.connect(g); g.connect(fxBus); o.start(t); o.stop(t + 0.35);
+    noise(fxBus, t, 0.12, { type: 'lowpass', f0: 1800, f1: 300, q: 0.7, vol: 0.25 });
+    [1046.5, 1318.5, 1568, 2093, 2637, 3136].forEach((f, i) => bell(fxBus, f, t + 0.06 + i * 0.055, 1.3, 0.11));
+    chordPad(fxBus, [523.25, 659.25, 783.99, 1046.5], t + 0.05, 2.6);
+    for (let i = 0; i < 10; i++) jingle(fxBus, t + 0.02 + i * 0.045, 0.06);
+    for (let i = 0; i < 14; i++) bell(fxBus, PENTA[Math.floor(Math.random() * PENTA.length)] * 2, t + 0.45 + Math.random() * 1.6, 0.6, 0.03);
+  },
+  // abrir el calendario: glissando de campanas
+  intro() {
+    if (!fxOn()) return; audio(); const t = ctx.currentTime + 0.02;
+    noise(fxBus, t, 0.6, { f0: 600, f1: 3000, q: 1, vol: 0.06 });
+    PENTA.forEach((f, i) => bell(fxBus, f, t + i * 0.045, 1, 0.07));
+    for (let i = 0; i < 8; i++) jingle(fxBus, t + i * 0.06, 0.05);
+  },
+  tap() { if (!fxOn()) return; audio(); bell(fxBus, 1568, ctx.currentTime + 0.01, 0.6, 0.08); },
+  locked() { if (!fxOn()) return; audio(); const t = ctx.currentTime + 0.01; bell(fxBus, 233, t, 0.35, 0.12); bell(fxBus, 220, t + 0.1, 0.4, 0.1); },
+};
+
+// Jingle Bells (dominio público), en Do mayor
+const N = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
+const L1 = [['E',1],['E',1],['E',2],['E',1],['E',1],['E',2],['E',1],['G',1],['C',1.5],['D',.5],['E',4]];
+const L2 = [['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',1],['E',.5],['E',.5],['E',1],['D',1],['D',1],['E',1],['D',2],['G',2]];
+const L4 = [['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',1],['E',.5],['E',.5],['G',1],['G',1],['F',1],['D',1],['C',4]];
+const MELODY = [...L1, ...L2, ...L1, ...L4];
+const BARS = ['C','C','C','C','F','C','D','G','C','C','C','C','F','C','G','C'];
+const ROOT = { C: 130.81, D: 146.83, F: 174.61, G: 196.0 };
+const BEAT = 0.27;
+const LOOP_BEATS = 68;
+let musicBus = null, musicTimer = null, nextStart = 0;
+
+function scheduleLoop(t0) {
+  let t = t0;
+  MELODY.forEach(([n, b]) => { bell(musicBus, N[n], t, Math.max(0.5, b * BEAT * 2.2), 0.13); t += b * BEAT; });
+  BARS.forEach((c, i) => {
+    const bt = t0 + i * 4 * BEAT;
+    bass(musicBus, ROOT[c], bt, BEAT * 1.8);
+    bass(musicBus, ROOT[c] * 1.5, bt + 2 * BEAT, BEAT * 1.8);
+  });
+  for (let i = 0; i < 64; i++) jingle(musicBus, t0 + i * BEAT, i % 2 ? 0.025 : 0.045);
+  nextStart = t0 + LOOP_BEATS * BEAT;
+  musicTimer = setTimeout(() => scheduleLoop(nextStart), (nextStart - ctx.currentTime - 0.6) * 1000);
+}
+function startMusic(delay = 0.1) {
+  audio();
+  if (musicBus) return;
+  musicBus = ctx.createGain(); musicBus.gain.value = 1; musicBus.connect(master);
+  scheduleLoop(ctx.currentTime + delay);
+  setMusicUI(true);
+}
+function stopMusic() {
+  clearTimeout(musicTimer);
+  if (musicBus) {
+    const b = musicBus; musicBus = null;
+    b.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
+    setTimeout(() => b.disconnect(), 600);
+  }
+  setMusicUI(false);
+}
+function duck(on) { if (musicBus) musicBus.gain.setTargetAtTime(on ? 0.22 : 1, ctx.currentTime, 0.25); }
+function setMusicUI(on) {
+  const btn = $('#musicBtn');
+  btn.setAttribute('aria-pressed', on);
+  btn.classList.remove('nudge');
+  btn.textContent = on ? '⏸ Villancico' : '🎵 Villancico';
+}
+$('#musicBtn').addEventListener('click', (e) => {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  store.set('adviento-musica', on);
+  on ? startMusic() : stopMusic();
+});
+$('#fxBtn').addEventListener('click', (e) => {
+  const btn = e.currentTarget;
+  const on = btn.getAttribute('aria-pressed') !== 'true';
+  btn.setAttribute('aria-pressed', on);
+  btn.textContent = on ? '🔔 Sonidos' : '🔕 Sonidos';
+  store.set('adviento-fx', on);
+  if (on) sfx.tap();
+});
+if (store.get('adviento-fx', true) === false) { $('#fxBtn').setAttribute('aria-pressed', 'false'); $('#fxBtn').textContent = '🔕 Sonidos'; }
+
+/* ---------- nieve ---------- */
+(function snow() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('#snow'), g = c.getContext('2d');
+  let W, H, flakes;
+  const resize = () => {
+    W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio;
+    c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px';
+    const n = Math.min(160, Math.round(innerWidth / 9));
+    flakes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 2.2 + .6) * devicePixelRatio, s: Math.random() * .6 + .3, p: Math.random() * 6.28 }));
+  };
+  resize(); addEventListener('resize', resize);
+  (function frame() {
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = 'rgba(255,255,255,.75)';
+    for (const f of flakes) {
+      f.y += f.s * devicePixelRatio; f.p += .01; f.x += Math.sin(f.p) * .4 * devicePixelRatio;
+      if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+      g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.28); g.fill();
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
+
+/* ---------- arranque ---------- */
+renderStats();
+renderGrid();
+renderTree();
+renderCollection();
+
+// Link directo (#2026-12-01): lleva a la puerta para que la abran ellos
+function goToHash() {
+  const hash = decodeURIComponent(location.hash.slice(1));
+  const target = document.querySelector(`.door[data-key="${CSS.escape(hash)}"]`);
+  if (!target) return;
+  target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  target.focus({ preventScroll: true });
+  if (byDate[hash] && hash <= HOY && !seen.has(hash)) toast('🎁 Tu regalo te espera: haz click en la puerta');
+  else if (byDate[hash] && hash <= HOY) openModal(byDate[hash]);
+}
+
+// Intro: el navegador no deja sonar audio sin un click, así que el click de
+// "Abrir el calendario" es el que arranca la música. Si el navegador sí
+// permite autoplay (visitas frecuentes en Chrome), la música parte de inmediato.
+const musicPref = store.get('adviento-musica', true);
+document.body.classList.add('intro-on');
+try {
+  audio();
+  setTimeout(() => { if (ctx.state === 'running' && musicPref) startMusic(); }, 60);
+} catch {}
+function enter(withSound) {
+  const intro = $('#intro');
+  if (intro.classList.contains('opening')) return;
+  if (withSound) {
+    audio();
+    sfx.intro();
+    if (musicPref) startMusic(0.9);
+  } else {
+    stopMusic();
+    $('#fxBtn').setAttribute('aria-pressed', 'false'); $('#fxBtn').textContent = '🔕 Sonidos';
+  }
+  intro.classList.add('opening');
+  setTimeout(() => { intro.remove(); document.body.classList.remove('intro-on'); goToHash(); }, 1200);
+}
+$('#enterBtn').addEventListener('click', () => enter(true));
+$('#enterMute').addEventListener('click', () => enter(false));
+$('#intro').addEventListener('click', (e) => { if (e.target.closest('button') === null) enter(true); });
+$('#enterBtn').focus();
+</script>
+</body>
+</html>
