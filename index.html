@@ -310,7 +310,7 @@
   dialog.reveal .m-title .emoji { animation: bigpop .7s .2s cubic-bezier(.3,1.8,.5,1) both; display: inline-block; }
   @keyframes bigpop { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
   dialog.reveal .m-top::after { content: ""; position: absolute; inset: 0; border-radius: 20px 20px 0 0; pointer-events: none;
-    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.75) 50%, transparent 70%); background-size: 250% 100%; animation: shimmer 1.1s .4s both; }
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.75) 50%, transparent 70%); background-size: 250% 100%; background-repeat: no-repeat; animation: shimmer 1.1s .4s both; }
   @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -100% 0; } }
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 70; }
 
@@ -473,6 +473,26 @@ const TECHS = [
     tags: ['agentes', 'orquestación', 'governance', 'Node.js', 'self-hosted'],
     sitio: 'https://paperclip.ing/',
     repo: 'https://github.com/paperclipai/paperclip',
+    licencia: 'MIT',
+  },
+  {
+    fecha: '2026-12-02',
+    nombre: 'anime.js',
+    familia: 'front',
+    emoji: '💫',
+    color: '#ff5a5f',
+    tagline: 'Motor de animación para la web: rápido, versátil y liviano. La v5 salió ayer.',
+    queEs: [
+      'Anima CSS, SVG, HTML, objetos JS, Canvas2D, WebGL y WebGPU con una sola API: animate(), timelines sincronizadas, staggers y springs.',
+      'Trae módulos para lo que antes requería varias librerías: Scroll Observer, Draggable con física, Layout (anima cambios de grid, flex y orden del DOM, con estados de entrada y salida) y Text (splitText y scrambleText).',
+      'En SVG puede hacer morphing, dibujar trazos y mover elementos por un path. También tiene un adapter para Three.js.',
+      'Es modular: importas solo lo que usas (Timeline ≈ 2,7 KB, Scroll ≈ 4 KB, Draggable ≈ 5,7 KB). Tiene más de 75 mil estrellas en GitHub y la v5.0.0 llegó a npm el 1 de diciembre.',
+    ],
+    porQue: 'Las microinteracciones son parte de cómo se siente un producto de pagos: un monto que aparece, un comprobante que se arma, un estado que cambia. anime.js las resuelve de forma declarativa y sin cargar todo el bundle, y el módulo Layout ahorra muchas animaciones hechas a mano en listas y grillas. Si vienen de la v3 (la clásica anime({...})), la API cambió harto: revisen la guía de migración.',
+    pruebalo: "npm i animejs\n\nimport { animate, stagger } from 'animejs';\n\nanimate('.square', {\n  x: 320,\n  rotate: { from: -180 },\n  delay: stagger(65, { from: 'center' }),\n  ease: 'inOutQuint',\n  loop: true,\n  alternate: true,\n});",
+    tags: ['animación', 'SVG', 'scroll', 'microinteracciones', 'JavaScript'],
+    sitio: 'https://animejs.com/',
+    repo: 'https://github.com/juliangarnier/anime',
     licencia: 'MIT',
   },
 ];
