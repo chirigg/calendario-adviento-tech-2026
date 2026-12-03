@@ -495,6 +495,26 @@ const TECHS = [
     repo: 'https://github.com/juliangarnier/anime',
     licencia: 'MIT',
   },
+  {
+    fecha: '2026-12-03',
+    nombre: 'AG-UI',
+    familia: 'arch',
+    emoji: '🔌',
+    color: '#38bdf8',
+    tagline: 'El protocolo abierto que conecta cualquier agente con cualquier app.',
+    queEs: [
+      'Un protocolo liviano basado en eventos para la conversación entre agente y usuario: la app manda un RunAgentInput (mensajes, estado, herramientas) y el agente responde con un stream tipado de eventos por SSE, Protobuf o WebSockets.',
+      'Define 31 eventos en 8 familias: ciclo de vida del run, texto, tool calls, estado compartido (snapshots + deltas JSON Patch), razonamiento, actividad, subagentes y eventos custom. Solo el ciclo de vida es obligatorio.',
+      'Resuelve lo que el request/response no cubre: herramientas que corren en el frontend, estado sincronizado entre agente y app, e "interrupts" para que un humano apruebe, edite o escale antes de seguir.',
+      'Completa el trío con MCP (agente ↔ herramientas) y A2A (agente ↔ agente). Lo creó CopilotKit, ya está en su versión 1.0 y lo integran LangChain, CrewAI, Google ADK, Microsoft Agent Framework, AWS Strands y el Claude Agent SDK, entre otros.',
+    ],
+    porQue: 'Es server-driven UI llevado al mundo de agentes. Con "generative UI declarativa" el agente propone un árbol de componentes y la app lo valida y lo monta, igual que un backend que manda la pantalla a pintar. Si algún día un agente arma flujos en nuestras apps, este es el contrato que va a viajar por el cable, y los interrupts calzan con algo que en pagos no es opcional: que el humano confirme antes de mover plata.',
+    pruebalo: 'npx create-ag-ui-app@latest',
+    tags: ['protocolo', 'agentes', 'generative UI', 'SSE', 'human-in-the-loop'],
+    sitio: 'https://docs.ag-ui.com/',
+    repo: 'https://github.com/ag-ui-protocol/ag-ui',
+    licencia: 'MIT',
+  },
 ];
 
 /* ---------- familias coleccionables ---------- */
