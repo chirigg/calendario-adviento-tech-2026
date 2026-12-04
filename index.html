@@ -757,7 +757,11 @@ function renderGrid() {
     if (!future && !t && rest) btn.classList.add('open');
 
     let inside;
-    if (t && !future) {
+    if (t && !future && !seen.has(k)) {
+      // sin abrir: no adelantar el nombre mientras la puerta se abre antes de la revelación
+      inside = `<span class="emoji">🎁</span><span class="name">¿Qué será?</span><span class="date">${label}</span>`;
+      btn.setAttribute('aria-label', `${label}: regalo sorpresa, sin abrir`);
+    } else if (t && !future) {
       btn.style.setProperty('--c', t.color);
       inside = `<span class="emoji">${esc(t.emoji)}</span><span class="name">${esc(t.nombre)}</span><span class="date">${label}</span>`;
       btn.setAttribute('aria-label', `${label}: ${t.nombre}`);
@@ -811,7 +815,7 @@ function onStolen(btn) {
 function finishSeen(k) {
   const isNew = !seen.has(k);
   markSeen(k);
-  if (isNew) { renderStats(); renderTree(k); renderCollection(byDate[k]?.familia); const b = document.querySelector(`.door[data-key="${k}"]`); if (b && !b.querySelector('.seen-dot')) b.insertAdjacentHTML('beforeend', '<span class="seen-dot">✓ vista</span>'); }
+  if (isNew) { renderStats(); renderTree(k); renderCollection(byDate[k]?.familia); renderGrid(); }
 }
 
 /* ---------- modal ---------- */
