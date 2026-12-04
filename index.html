@@ -314,6 +314,47 @@
   @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -100% 0; } }
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 70; }
 
+  /* ---------- el ladrón del finde ---------- */
+  .door.robbed .inside {
+    background: radial-gradient(circle, rgba(111,209,75,.28) 0 2px, transparent 3px) 0 0 / 20px 20px, #08101e;
+    border: 1px dashed rgba(111,209,75,.45);
+  }
+  .door.robbed .leaf { filter: saturate(.35) brightness(.55); }
+  .e404 { font-family: var(--display); font-weight: 800; font-size: 32px; line-height: 1; color: #6fd14b; text-shadow: 0 0 14px rgba(111,209,75,.55); }
+  .door.robbed .inside .name { font-size: 13px; }
+  .door.robbed .inside .date { text-transform: none; letter-spacing: 0; }
+  .door.poof { animation: shake .45s; }
+  .ribbon.back { background: #6fd14b; color: #0b2a07; }
+  .incident { display: flex; gap: 12px; align-items: center; border-radius: 12px; padding: 11px 14px; margin-bottom: 16px; font-size: 14px; line-height: 1.45; }
+  .incident[hidden] { display: none; }
+  .incident.open { background: rgba(214,69,69,.13); border: 1px solid rgba(214,69,69,.5); }
+  .incident.ok { background: rgba(111,209,75,.11); border: 1px solid rgba(111,209,75,.5); }
+  .incident .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #ff6b6b; animation: pulse 1.4s infinite; }
+  .incident.ok .dot { background: #6fd14b; animation: none; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,107,107,.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(255,107,107,0); } }
+  #thief { position: fixed; left: 0; top: 0; z-index: 65; width: 130px; pointer-events: none; display: none; }
+  #thief.on { display: block; }
+  #thief svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
+  #thief.right svg { transform: scaleX(-1); }
+  #thief.walking svg { animation: bob .26s ease-in-out infinite; }
+  @keyframes bob { 50% { translate: 0 -5px; } }
+  #thief .lg { transform-box: fill-box; transform-origin: top center; }
+  #thief.walking .lg.a { animation: leg .26s ease-in-out infinite alternate; }
+  #thief.walking .lg.b { animation: leg .26s ease-in-out infinite alternate-reverse; }
+  @keyframes leg { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+  #thief .th-sack { transform-box: fill-box; transform-origin: center; }
+  #thief.grab .th-sack { animation: sackgrow .45s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes sackgrow { 50% { transform: scale(1.28); } }
+  #thief.mood-evil .sorry, #thief.mood-sorry .evil { display: none; }
+  .th-bubble {
+    position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%) scale(.6); opacity: 0;
+    width: max-content; max-width: 230px; background: var(--paper); color: var(--paper-ink); font: 600 13px/1.35 var(--body);
+    padding: 9px 13px; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.4); text-align: center;
+    transition: opacity .2s, transform .3s cubic-bezier(.3,1.6,.5,1);
+  }
+  .th-bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+  .th-bubble::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--paper); }
+
   @media (max-width: 480px) {
     .wrap { padding: 20px 16px 48px; }
     .grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -356,6 +397,7 @@
     </section>
 
     <section aria-label="Puertas del calendario">
+      <div class="incident" id="incident" role="status" hidden></div>
       <div class="grid" id="grid"></div>
     </section>
   </main>
@@ -403,6 +445,45 @@
       <button class="enter-mute" id="enterMute">entrar sin sonido</button>
     </div>
   </div>
+</div>
+
+<div id="thief" class="mood-evil" aria-hidden="true">
+  <div class="th-bubble" id="thBubble"></div>
+  <svg viewBox="-10 -6 152 118">
+    <g class="th-sack">
+      <path d="M78 22 C112 10 138 40 130 70 C124 94 88 98 76 82 C66 64 64 32 78 22 Z" fill="#8b5a2b" stroke="#5e3b19" stroke-width="2.5"/>
+      <rect x="90" y="10" width="15" height="13" rx="2" fill="#d64545" transform="rotate(-14 97 16)"/>
+      <rect x="104" y="15" width="13" height="11" rx="2" fill="#4a7fd6" transform="rotate(16 110 20)"/>
+      <rect x="96" y="4" width="10" height="9" rx="2" fill="#f2c14e" transform="rotate(6 101 8)"/>
+      <path d="M82 26 q10 7 22 -3" stroke="#f2c14e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </g>
+    <g stroke="#1f5c1a" stroke-width="4.5" stroke-linecap="round" fill="none">
+      <path class="lg a" d="M40 78 l-8 18"/>
+      <path class="lg b" d="M56 82 l-2 19"/>
+      <path class="lg a" d="M72 80 l6 18"/>
+    </g>
+    <ellipse cx="60" cy="66" rx="34" ry="21" fill="#5bbf3a" stroke="#2e7d1f" stroke-width="2.5"/>
+    <path d="M50 47 q-5 19 1 38 M64 46 q-5 20 1 41 M78 51 q-3 16 1 31" stroke="#3f9a2a" stroke-width="3" fill="none"/>
+    <path d="M22 31 q-10 -18 -24 -15" stroke="#2e7d1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="-3" cy="16" r="4.5" fill="#f2c14e"/>
+    <path d="M34 30 q2 -20 15 -25" stroke="#2e7d1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="50" cy="5" r="4.5" fill="#f2c14e"/>
+    <circle cx="28" cy="51" r="22" fill="#6fd14b" stroke="#2e7d1f" stroke-width="2.5"/>
+    <ellipse cx="20" cy="47" rx="6.5" ry="7.5" fill="#fff"/>
+    <ellipse cx="35" cy="47" rx="6.5" ry="7.5" fill="#fff"/>
+    <circle cx="18" cy="48" r="3.2" fill="#111"/>
+    <circle cx="33" cy="48" r="3.2" fill="#111"/>
+    <g class="evil">
+      <path d="M12 37 l12 6 M43 37 l-12 6" stroke="#1f3d12" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M13 58 q15 13 30 0 q-15 5 -30 0 Z" fill="#1f3d12"/>
+      <path d="M18 59.5 l2.5 3 l2.5 -2.5 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 2.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+    </g>
+    <g class="sorry">
+      <path d="M12 41 l12 -5 M43 41 l-12 -5" stroke="#1f3d12" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M17 64 q11 -8 22 0" stroke="#1f3d12" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M41 50 q3 6 0 9 q-3 -3 0 -9 Z" fill="#7ee0ff"/>
+    </g>
+  </svg>
 </div>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -539,6 +620,17 @@ const FIN = '2026-12-24';
 const NAVIDAD = '2026-12-25';
 const FERIADOS = ['2026-12-08']; // Inmaculada Concepción (Chile)
 
+/* ---------- el ladrón del finde ----------
+   Desde `golpe` las puertas de `robados` aparecen robadas (404).
+   Desde `devolucion`, las que ya tengan su regalo cargado en TECHS vuelven.
+   Para que vuelvan: el lunes agrega las entradas con fecha del sábado y domingo. */
+const LADRON = {
+  nombre: 'el Bug',
+  robados: ['2026-12-05', '2026-12-06'],
+  golpe: '2026-12-04',
+  devolucion: '2026-12-07',
+};
+
 /* ===================================================================== */
 const $ = (s) => document.querySelector(s);
 const pad = (n) => String(n).padStart(2, '0');
@@ -572,6 +664,23 @@ const days = [];
 for (let d = parseKey(INICIO); keyOf(d) <= FIN; d.setDate(d.getDate() + 1)) days.push(new Date(d));
 const isRest = (d) => d.getDay() === 0 || d.getDay() === 6 || FERIADOS.includes(keyOf(d));
 
+/* ---------- estado del robo ---------- */
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const isRobbedDay = (k) => LADRON.robados.includes(k) && HOY >= LADRON.golpe;
+const isReturned = (k) => isRobbedDay(k) && HOY >= LADRON.devolucion && !!byDate[k];
+const isStolen = (k) => isRobbedDay(k) && !isReturned(k);
+const heistActive = LADRON.robados.some(isStolen);
+const allReturned = LADRON.robados.length > 0 && LADRON.robados.every(isReturned);
+let heistPending = heistActive && !store.get('adviento-robo-visto', false);
+let returnPending = allReturned && !store.get('adviento-devolucion-vista', false);
+const forcedStolen = new Set(); // puertas que el ladrón ya tomó durante la animación
+const forcedBack = new Set();   // puertas que ya devolvió durante la animación
+function shownAsStolen(k) {
+  if (forcedStolen.has(k)) return true;
+  if (forcedBack.has(k)) return false;
+  return (isStolen(k) && !heistPending) || (isReturned(k) && returnPending);
+}
+
 /* ---------- stats ---------- */
 function renderStats() {
   const left = Math.round((parseKey(NAVIDAD) - parseKey(HOY)) / 864e5);
@@ -594,13 +703,25 @@ function renderGrid() {
     const btn = document.createElement('button');
     btn.className = 'door' + (i % 3 === 1 ? ' alt' : '');
     btn.dataset.key = k;
+    const label = `${d.getDate()} ${MESES[d.getMonth()]}`;
+
+    if (shownAsStolen(k)) {
+      btn.classList.add('robbed', 'open');
+      btn.setAttribute('aria-label', `${label}: regalo robado por ${LADRON.nombre}`);
+      btn.innerHTML = `
+        <div class="inside"><span class="e404">404</span><span class="name">Regalo no encontrado</span><span class="date">${label} · lo robó ${esc(LADRON.nombre)}</span></div>
+        <div class="leaf"><span class="num">${d.getDate()}</span><span class="sub">${DIAS[d.getDay()]}</span></div>`;
+      btn.addEventListener('click', () => onStolen(btn));
+      grid.appendChild(btn);
+      return;
+    }
+
     if (k === HOY) btn.classList.add('today');
-    if (rest) btn.classList.add('rest');
+    if (rest && !(t && !future)) btn.classList.add('rest');
     if (future) btn.classList.add('locked');
     if (!future && t && seen.has(k)) btn.classList.add('open');
     if (!future && !t && rest) btn.classList.add('open');
 
-    const label = `${d.getDate()} ${MESES[d.getMonth()]}`;
     let inside;
     if (t && !future) {
       btn.style.setProperty('--c', t.color);
@@ -615,7 +736,7 @@ function renderGrid() {
     }
     const sub = k === INICIO ? 'Prólogo' : (rest ? (FERIADOS.includes(k) ? 'Feriado' : DIAS[d.getDay()]) : DIAS[d.getDay()]);
     btn.innerHTML = `
-      ${k === HOY ? '<span class="ribbon">HOY</span>' : ''}
+      ${k === HOY ? '<span class="ribbon">HOY</span>' : (isReturned(k) && !seen.has(k) ? '<span class="ribbon back">DEVUELTO</span>' : '')}
       <div class="inside">${inside}</div>
       <div class="leaf"><span class="num">${d.getDate()}</span><span class="sub">${sub}</span></div>
       ${t && !future && seen.has(k) ? '<span class="seen-dot">✓ vista</span>' : ''}`;
@@ -647,6 +768,11 @@ function onDoor(btn, d, t, future, rest) {
     sfx.tap();
     openModal(t);
   }
+}
+function onStolen(btn) {
+  btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+  sfx.laugh();
+  toast(`🐛 Error 404: ${LADRON.nombre} se llevó este regalo. ${HOY < LADRON.devolucion ? 'Rollback estimado: el lunes…' : 'Todavía no lo suelta…'}`);
 }
 function finishSeen(k) {
   const isNew = !seen.has(k);
@@ -729,7 +855,7 @@ function showReveal(t, door) {
   const d = parseKey(t.fecha);
   const fam = FAMILIAS[t.familia];
   rv.el.style.setProperty('--c', t.color);
-  $('#rvMeta').textContent = `Regalo #${seqOf(t)} · ${d.getDate()} de ${MESES_L[d.getMonth()]}`;
+  $('#rvMeta').textContent = `${isReturned(t.fecha) ? '🐛 Recuperado · ' : ''}Regalo #${seqOf(t)} · ${d.getDate()} de ${MESES_L[d.getMonth()]}`;
   $('#rvEmoji').textContent = t.emoji;
   $('#rvName').textContent = t.nombre;
   $('#rvFam').innerHTML = fam
@@ -960,6 +1086,13 @@ function chordPad(dest, freqs, t, dur, vol = 0.045) {
     o.connect(lp); o.start(t); o.stop(t + dur + 0.05);
   }));
 }
+function pluck(dest, f, t, vol = 0.14) {
+  const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+  o.type = 'triangle'; o.frequency.value = f;
+  lp.type = 'lowpass'; lp.frequency.value = 1400;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+  o.connect(lp); lp.connect(g); g.connect(dest); o.start(t); o.stop(t + 0.16);
+}
 const PENTA = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3, 2637, 3136];
 
 const fxOn = () => $('#fxBtn').getAttribute('aria-pressed') === 'true';
@@ -989,6 +1122,46 @@ const sfx = {
     chordPad(fxBus, [523.25, 659.25, 783.99, 1046.5], t + 0.05, 2.6);
     for (let i = 0; i < 10; i++) jingle(fxBus, t + 0.02 + i * 0.045, 0.06);
     for (let i = 0; i < 14; i++) bell(fxBus, PENTA[Math.floor(Math.random() * PENTA.length)] * 2, t + 0.45 + Math.random() * 1.6, 0.6, 0.03);
+  },
+  // pizzicato de puntillas mientras camina el ladrón; devuelve una función para pararlo
+  sneak() {
+    if (!fxOn()) return () => {};
+    audio();
+    const notes = [196, 0, 207.65, 0, 220, 0, 233.08, 0, 246.94, 0, 233.08, 0, 220, 0, 207.65, 0];
+    let i = 0;
+    const id = setInterval(() => { const f = notes[i++ % notes.length]; if (f) pluck(fxBus, f, ctx.currentTime + 0.01); }, 140);
+    return () => clearInterval(id);
+  },
+  // manotazo: se lleva el regalo
+  swipe() {
+    if (!fxOn()) return; audio(); const t = ctx.currentTime + 0.01;
+    noise(fxBus, t, 0.2, { f0: 4000, f1: 500, q: 1.4, vol: 0.16 });
+    for (let i = 0; i < 4; i++) jingle(fxBus, t + 0.05 + i * 0.04, 0.05);
+  },
+  // risa malvada: "je je je jeee"
+  laugh() {
+    if (!fxOn()) return; audio(); const t = ctx.currentTime + 0.02;
+    [[0, 340, 0.12], [0.16, 310, 0.12], [0.32, 280, 0.12], [0.5, 250, 0.32]].forEach(([dt, base, len]) => {
+      const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(base * 1.18, t + dt); o.frequency.exponentialRampToValueAtTime(base, t + dt + len * 0.8);
+      f.type = 'bandpass'; f.frequency.value = 950; f.Q.value = 2.5;
+      g.gain.setValueAtTime(0.0001, t + dt); g.gain.exponentialRampToValueAtTime(0.2, t + dt + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dt + len);
+      o.connect(f); f.connect(g); g.connect(fxBus); o.start(t + dt); o.stop(t + dt + len + 0.02);
+    });
+  },
+  // trombón triste: "wa wa wa waaa"
+  sadTrombone() {
+    if (!fxOn()) return; audio(); let t = ctx.currentTime + 0.02;
+    [[293.66, 0.38], [277.18, 0.38], [261.63, 0.38], [246.94, 1.3]].forEach(([f, d], i) => {
+      const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.value = f;
+      lp.type = 'lowpass'; lp.frequency.value = 1100;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.13, t + 0.04); g.gain.setValueAtTime(0.13, t + d * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      if (i === 3) { const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = 6; lg.gain.value = 7; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + d); }
+      o.connect(lp); lp.connect(g); g.connect(fxBus); o.start(t); o.stop(t + d + 0.05);
+      t += d;
+    });
   },
   // abrir el calendario: glissando de campanas
   intro() {
@@ -1087,11 +1260,122 @@ if (store.get('adviento-fx', true) === false) { $('#fxBtn').setAttribute('aria-p
   })();
 })();
 
+/* ---------- el ladrón: robo y devolución ---------- */
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const thief = { el: $('#thief'), x: 0, y: 0 };
+const doorEl = (k) => document.querySelector(`.door[data-key="${k}"]`);
+function thiefPlace(x, y) { thief.x = x; thief.y = y; thief.el.style.transform = `translate(${x}px, ${y}px)`; }
+async function thiefMove(x, y, speed = 430) {
+  const dx = x - thief.x, dist = Math.hypot(dx, y - thief.y);
+  thief.el.classList.toggle('right', dx > 0);
+  thief.el.classList.add('walking');
+  const duration = Math.max(300, (dist / speed) * 1000);
+  const anim = thief.el.animate(
+    [{ transform: `translate(${thief.x}px, ${thief.y}px)` }, { transform: `translate(${x}px, ${y}px)` }],
+    { duration, easing: 'ease-in-out', fill: 'forwards' });
+  // respaldo: si la animación no termina (pestaña en segundo plano, etc.) el robo sigue igual
+  await Promise.race([anim.finished.catch(() => {}), sleep(duration + 400)]);
+  thiefPlace(x, y); anim.cancel();
+  thief.el.classList.remove('walking');
+}
+function say(text) { const b = $('#thBubble'); b.textContent = text; b.classList.toggle('show', !!text); }
+const doorTarget = (r) => [r.left + r.width / 2 - 65, r.top + r.height / 2 - 62];
+
+function renderIncident() {
+  const el = $('#incident');
+  const lunes = parseKey(LADRON.devolucion);
+  if (heistActive && !heistPending) {
+    el.className = 'incident open';
+    el.innerHTML = `<span class="dot"></span><div><b>Incidente en curso</b> · ${esc(cap(LADRON.nombre))} se llevó los regalos del finde. Rollback estimado: ${DIAS_L[lunes.getDay()]} ${lunes.getDate()}.</div>`;
+    el.hidden = false;
+  } else if (allReturned && !returnPending && HOY === LADRON.devolucion) {
+    el.className = 'incident ok';
+    el.innerHTML = `<span class="dot"></span><div><b>Incidente resuelto</b> · Rollback exitoso: ${esc(LADRON.nombre)} devolvió los regalos del finde. ¡Ábrelos! 🎁</div>`;
+    el.hidden = false;
+  } else {
+    el.hidden = true;
+  }
+}
+
+async function runHeist() {
+  const ks = LADRON.robados.filter(isStolen);
+  const finish = () => { heistPending = false; store.set('adviento-robo-visto', true); forcedStolen.clear(); renderGrid(); renderIncident(); };
+  if (!ks.length || !doorEl(ks[0]) || reducedMotion()) { finish(); return; }
+  doorEl(ks[0]).scrollIntoView({ block: 'center', behavior: 'smooth' });
+  await sleep(750);
+  document.body.classList.add('intro-on');
+  duck(true);
+  let stop = sfx.sneak();
+  thief.el.className = 'mood-evil on';
+  const r0 = doorEl(ks[0]).getBoundingClientRect();
+  thiefPlace(innerWidth + 40, doorTarget(r0)[1] - 30);
+  for (const k of ks) {
+    const r = doorEl(k).getBoundingClientRect();
+    await thiefMove(...doorTarget(r));
+    forcedStolen.add(k); renderGrid();
+    doorEl(k).classList.add('poof');
+    sfx.swipe();
+    confetti(r.left + r.width / 2, r.top + r.height / 2, '#9ca3af', 45);
+    thief.el.classList.add('grab'); await sleep(480); thief.el.classList.remove('grab');
+  }
+  stop();
+  say('¡Me llevo los regalos del finde! ¿Devolverlos el lunes? Quizás… 😈');
+  sfx.laugh();
+  await sleep(2800);
+  say('');
+  stop = sfx.sneak();
+  await thiefMove(-180, thief.y - 50, 560);
+  stop();
+  thief.el.classList.remove('on');
+  document.body.classList.remove('intro-on');
+  duck(false);
+  finish();
+  toast(`🐛 ¡${cap(LADRON.nombre)} se robó los regalos del finde!`);
+}
+
+async function runReturn() {
+  const ks = LADRON.robados.filter(isReturned);
+  const finish = () => { returnPending = false; store.set('adviento-devolucion-vista', true); forcedBack.clear(); renderGrid(); renderIncident(); };
+  if (!ks.length || !doorEl(ks[0]) || reducedMotion()) { finish(); return; }
+  doorEl(ks[0]).scrollIntoView({ block: 'center', behavior: 'smooth' });
+  await sleep(750);
+  document.body.classList.add('intro-on');
+  duck(true);
+  let stop = sfx.sneak();
+  thief.el.className = 'mood-sorry on';
+  const r0 = doorEl(ks[0]).getBoundingClientRect();
+  thiefPlace(-180, doorTarget(r0)[1] - 30);
+  for (const k of ks) {
+    const r = doorEl(k).getBoundingClientRect();
+    await thiefMove(...doorTarget(r), 320);
+    forcedBack.add(k); renderGrid();
+    doorEl(k).classList.add('poof');
+    sfx.door();
+    confetti(r.left + r.width / 2, r.top + r.height / 2, '#6fd14b', 60);
+    thief.el.classList.add('grab'); await sleep(480); thief.el.classList.remove('grab');
+  }
+  stop();
+  say('Perdón… fue un bug 😅 Rollback listo, aquí están sus regalos.');
+  sfx.sadTrombone();
+  await sleep(3000);
+  say('');
+  stop = sfx.sneak();
+  await thiefMove(innerWidth + 60, thief.y - 50, 520);
+  stop();
+  thief.el.classList.remove('on');
+  document.body.classList.remove('intro-on');
+  duck(false);
+  finish();
+  toast('✅ ¡Regalos del finde recuperados! Ábrelos 🎁');
+}
+
 /* ---------- arranque ---------- */
 renderStats();
 renderGrid();
 renderTree();
 renderCollection();
+renderIncident();
 
 // Link directo (#2026-12-01): lleva a la puerta para que la abran ellos
 function goToHash() {
@@ -1125,7 +1409,11 @@ function enter(withSound) {
     $('#fxBtn').setAttribute('aria-pressed', 'false'); $('#fxBtn').textContent = '🔕 Sonidos';
   }
   intro.classList.add('opening');
-  setTimeout(() => { intro.remove(); document.body.classList.remove('intro-on'); goToHash(); }, 1200);
+  setTimeout(() => {
+    intro.remove(); document.body.classList.remove('intro-on'); goToHash();
+    if (heistPending) setTimeout(runHeist, 500);
+    else if (returnPending) setTimeout(runReturn, 500);
+  }, 1200);
 }
 $('#enterBtn').addEventListener('click', () => enter(true));
 $('#enterMute').addEventListener('click', () => enter(false));
