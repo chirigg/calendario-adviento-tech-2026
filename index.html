@@ -671,8 +671,8 @@ const isReturned = (k) => isRobbedDay(k) && HOY >= LADRON.devolucion && !!byDate
 const isStolen = (k) => isRobbedDay(k) && !isReturned(k);
 const heistActive = LADRON.robados.some(isStolen);
 const allReturned = LADRON.robados.length > 0 && LADRON.robados.every(isReturned);
-let heistPending = heistActive && !store.get('adviento-robo-visto', false);
-let returnPending = allReturned && !store.get('adviento-devolucion-vista', false);
+let heistPending = heistActive && !store.get(`adviento-robo-${LADRON.golpe}`, false);
+let returnPending = allReturned && !store.get(`adviento-devolucion-${LADRON.devolucion}`, false);
 const forcedStolen = new Set(); // puertas que el ladrón ya tomó durante la animación
 const forcedBack = new Set();   // puertas que ya devolvió durante la animación
 function shownAsStolen(k) {
@@ -1300,7 +1300,7 @@ function renderIncident() {
 
 async function runHeist() {
   const ks = LADRON.robados.filter(isStolen);
-  const finish = () => { heistPending = false; store.set('adviento-robo-visto', true); forcedStolen.clear(); renderGrid(); renderIncident(); };
+  const finish = () => { heistPending = false; store.set(`adviento-robo-${LADRON.golpe}`, true); forcedStolen.clear(); renderGrid(); renderIncident(); };
   if (!ks.length || !doorEl(ks[0]) || reducedMotion()) { finish(); return; }
   doorEl(ks[0]).scrollIntoView({ block: 'center', behavior: 'smooth' });
   await sleep(750);
@@ -1336,7 +1336,7 @@ async function runHeist() {
 
 async function runReturn() {
   const ks = LADRON.robados.filter(isReturned);
-  const finish = () => { returnPending = false; store.set('adviento-devolucion-vista', true); forcedBack.clear(); renderGrid(); renderIncident(); };
+  const finish = () => { returnPending = false; store.set(`adviento-devolucion-${LADRON.devolucion}`, true); forcedBack.clear(); renderGrid(); renderIncident(); };
   if (!ks.length || !doorEl(ks[0]) || reducedMotion()) { finish(); return; }
   doorEl(ks[0]).scrollIntoView({ block: 'center', behavior: 'smooth' });
   await sleep(750);
