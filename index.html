@@ -332,7 +332,7 @@
   .incident .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #ff6b6b; animation: pulse 1.4s infinite; }
   .incident.ok .dot { background: #6fd14b; animation: none; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,107,107,.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(255,107,107,0); } }
-  #thief { position: fixed; left: 0; top: 0; z-index: 65; width: 130px; pointer-events: none; display: none; }
+  #thief { position: fixed; left: 0; top: 0; z-index: 65; width: 170px; pointer-events: none; display: none; }
   #thief.on { display: block; }
   #thief svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
   #thief.right svg { transform: scaleX(-1); }
@@ -449,39 +449,53 @@
 
 <div id="thief" class="mood-evil" aria-hidden="true">
   <div class="th-bubble" id="thBubble"></div>
-  <svg viewBox="-10 -6 152 118">
+  <svg viewBox="0 0 140 170">
+    <!-- saco al hombro -->
     <g class="th-sack">
-      <path d="M78 22 C112 10 138 40 130 70 C124 94 88 98 76 82 C66 64 64 32 78 22 Z" fill="#8b5a2b" stroke="#5e3b19" stroke-width="2.5"/>
-      <rect x="90" y="10" width="15" height="13" rx="2" fill="#d64545" transform="rotate(-14 97 16)"/>
-      <rect x="104" y="15" width="13" height="11" rx="2" fill="#4a7fd6" transform="rotate(16 110 20)"/>
-      <rect x="96" y="4" width="10" height="9" rx="2" fill="#f2c14e" transform="rotate(6 101 8)"/>
-      <path d="M82 26 q10 7 22 -3" stroke="#f2c14e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M74 44 C108 20 140 46 134 82 C130 106 96 112 84 98 C72 82 62 56 74 44 Z" fill="#8b5a2b" stroke="#5e3b19" stroke-width="2.5"/>
+      <rect x="86" y="28" width="16" height="14" rx="2" fill="#d64545" transform="rotate(-14 94 35)"/>
+      <rect x="101" y="32" width="14" height="12" rx="2" fill="#4a7fd6" transform="rotate(16 108 38)"/>
+      <rect x="93" y="21" width="11" height="10" rx="2" fill="#f2c14e" transform="rotate(6 98 26)"/>
+      <path d="M78 48 q10 7 22 -3" stroke="#f2c14e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
     </g>
-    <g stroke="#1f5c1a" stroke-width="4.5" stroke-linecap="round" fill="none">
-      <path class="lg a" d="M40 78 l-8 18"/>
-      <path class="lg b" d="M56 82 l-2 19"/>
-      <path class="lg a" d="M72 80 l6 18"/>
-    </g>
-    <ellipse cx="60" cy="66" rx="34" ry="21" fill="#5bbf3a" stroke="#2e7d1f" stroke-width="2.5"/>
-    <path d="M50 47 q-5 19 1 38 M64 46 q-5 20 1 41 M78 51 q-3 16 1 31" stroke="#3f9a2a" stroke-width="3" fill="none"/>
-    <path d="M22 31 q-10 -18 -24 -15" stroke="#2e7d1f" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <circle cx="-3" cy="16" r="4.5" fill="#f2c14e"/>
-    <path d="M34 30 q2 -20 15 -25" stroke="#2e7d1f" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <circle cx="50" cy="5" r="4.5" fill="#f2c14e"/>
-    <circle cx="28" cy="51" r="22" fill="#6fd14b" stroke="#2e7d1f" stroke-width="2.5"/>
-    <ellipse cx="20" cy="47" rx="6.5" ry="7.5" fill="#fff"/>
-    <ellipse cx="35" cy="47" rx="6.5" ry="7.5" fill="#fff"/>
-    <circle cx="18" cy="48" r="3.2" fill="#111"/>
-    <circle cx="33" cy="48" r="3.2" fill="#111"/>
+    <!-- brazo que sostiene el saco -->
+    <path d="M72 86 Q88 72 82 52" stroke="#5f9e2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <circle cx="81" cy="50" r="5.5" fill="#6fae2e"/>
+    <!-- piernas flacas -->
+    <g class="lg a"><path d="M50 124 L44 156" stroke="#5f9e2a" stroke-width="8" stroke-linecap="round"/><path d="M45 157 q-10 -2 -16 3" stroke="#3d7a17" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+    <g class="lg b"><path d="M64 124 L66 156" stroke="#5f9e2a" stroke-width="8" stroke-linecap="round"/><path d="M66 157 q-10 -2 -16 3" stroke="#3d7a17" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+    <!-- cuerpo peludo con guata -->
+    <path d="M40 82 C30 100 32 128 56 134 C82 136 86 106 76 82 C70 70 46 70 40 82 Z" fill="#6fae2e" stroke="#3d7a17" stroke-width="2.5"/>
+    <path d="M37 95 l-6 3 l6 2 M34 110 l-6 3 l7 1 M79 98 l6 2 l-6 3 M79 114 l6 3 l-7 1 M48 132 l-2 6 l5 -3 M62 133 l2 6 l-5 -3" stroke="#3d7a17" stroke-width="2" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="57" cy="113" rx="15" ry="16" fill="#8fcf4a"/>
+    <!-- brazo libre, dedos largos -->
+    <path d="M42 88 Q26 96 22 114" stroke="#5f9e2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M22 115 l-7 6 M22 115 l-2 10 M22 115 l5 8" stroke="#3d7a17" stroke-width="3" stroke-linecap="round"/>
+    <!-- cabeza -->
+    <path d="M28 60 C26 40 42 30 56 32 C72 34 78 48 74 62 C71 76 56 82 44 80 C33 78 29 70 28 60 Z" fill="#7cc23a" stroke="#3d7a17" stroke-width="2.5"/>
+    <path d="M29 63 l-8 2 l7 4 M73 61 l8 1 l-7 5 M38 78 l-2 6 l6 -3" stroke="#3d7a17" stroke-width="2" fill="#7cc23a" stroke-linejoin="round"/>
+    <!-- gorro de Santa caído hacia atrás -->
+    <path d="M36 40 C44 18 72 4 98 16 C88 22 78 30 74 42 Z" fill="#d63a3a" stroke="#9e2222" stroke-width="2"/>
+    <path d="M32 44 C42 33 64 32 76 42 L74 49 C62 40 44 41 35 51 Z" fill="#fff"/>
+    <circle cx="99" cy="17" r="6.5" fill="#fff"/>
+    <!-- ojos amarillos y nariz -->
+    <ellipse cx="43" cy="57" rx="6.5" ry="5" fill="#f2e35a"/>
+    <ellipse cx="60" cy="57" rx="6.5" ry="5" fill="#f2e35a"/>
+    <circle cx="41" cy="58" r="2.6" fill="#3b1d00"/>
+    <circle cx="58" cy="58" r="2.6" fill="#3b1d00"/>
+    <ellipse cx="50" cy="65" rx="3" ry="2" fill="#2f5f12"/>
     <g class="evil">
-      <path d="M12 37 l12 6 M43 37 l-12 6" stroke="#1f3d12" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M13 58 q15 13 30 0 q-15 5 -30 0 Z" fill="#1f3d12"/>
-      <path d="M18 59.5 l2.5 3 l2.5 -2.5 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 2.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+      <!-- párpados a media asta + cejas + sonrisa torcida -->
+      <path d="M36.5 57 A6.5 5 0 0 1 49.5 57 Z M53.5 57 A6.5 5 0 0 1 66.5 57 Z" fill="#6aa832" stroke="#3d7a17" stroke-width="1.5"/>
+      <path d="M34 49 l15 6 M70 49 l-15 6" stroke="#2f5f12" stroke-width="4" stroke-linecap="round"/>
+      <path d="M33 67 Q52 84 73 65 Q54 74 33 67 Z" fill="#2f5f12"/>
+      <path d="M73 65 l4 -6 M33 67 l-2 -3" stroke="#2f5f12" stroke-width="2.5" stroke-linecap="round"/>
     </g>
     <g class="sorry">
-      <path d="M12 41 l12 -5 M43 41 l-12 -5" stroke="#1f3d12" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M17 64 q11 -8 22 0" stroke="#1f3d12" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M41 50 q3 6 0 9 q-3 -3 0 -9 Z" fill="#7ee0ff"/>
+      <path d="M35 51 l12 -4 M69 51 l-12 -4" stroke="#2f5f12" stroke-width="4" stroke-linecap="round"/>
+      <path d="M42 74 q10 -7 20 0" stroke="#2f5f12" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M67 61 q3 6 0 9 q-3 -3 0 -9 Z" fill="#7ee0ff"/>
+      <path d="M57 108 c-4 -6 -13 -2 -8 5 l8 7 l8 -7 c5 -7 -4 -11 -8 -5 Z" fill="#ff6b8a"/>
     </g>
   </svg>
 </div>
@@ -625,7 +639,7 @@ const FERIADOS = ['2026-12-08']; // Inmaculada Concepción (Chile)
    Desde `devolucion`, las que ya tengan su regalo cargado en TECHS vuelven.
    Para que vuelvan: el lunes agrega las entradas con fecha del sábado y domingo. */
 const LADRON = {
-  nombre: 'el Bug',
+  nombre: 'el Grinch',
   robados: ['2026-12-05', '2026-12-06'],
   golpe: '2026-12-04',
   devolucion: '2026-12-07',
@@ -731,7 +745,7 @@ function renderGrid() {
       inside = `<span class="emoji">☕</span><span class="name">Descanso</span><span class="date">${label}</span>`;
       btn.setAttribute('aria-label', `${label}: descanso`);
     } else {
-      inside = `<span class="emoji">🎁</span><span class="name">Envolviendo…</span><span class="date">${label}</span>`;
+      inside = `<span class="emoji">🎁</span><span class="name">En camino…</span><span class="date">${label}</span>`;
       btn.setAttribute('aria-label', future ? `${label}: se abre ese día` : `${label}: aún no publicada`);
     }
     const sub = k === INICIO ? 'Prólogo' : (rest ? (FERIADOS.includes(k) ? 'Feriado' : DIAS[d.getDay()]) : DIAS[d.getDay()]);
@@ -756,7 +770,7 @@ function onDoor(btn, d, t, future, rest) {
   }
   if (!t) {
     if (rest) { toast('☕ Día de descanso. ¡Recarga energías!'); return; }
-    sfx.locked(); toast('🎁 Todavía la estoy envolviendo… vuelve en un rato');
+    sfx.locked(); toast('🎁 Tu regalo se está envolviendo… vuelve en un rato');
     return;
   }
   const firstTime = !seen.has(k);
@@ -772,7 +786,7 @@ function onDoor(btn, d, t, future, rest) {
 function onStolen(btn) {
   btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
   sfx.laugh();
-  toast(`🐛 Error 404: ${LADRON.nombre} se llevó este regalo. ${HOY < LADRON.devolucion ? 'Rollback estimado: el lunes…' : 'Todavía no lo suelta…'}`);
+  toast(`😈 Error 404: ${LADRON.nombre} se llevó este regalo. ${HOY < LADRON.devolucion ? 'Rollback estimado: el lunes…' : 'Todavía no lo suelta…'}`);
 }
 function finishSeen(k) {
   const isNew = !seen.has(k);
@@ -855,7 +869,7 @@ function showReveal(t, door) {
   const d = parseKey(t.fecha);
   const fam = FAMILIAS[t.familia];
   rv.el.style.setProperty('--c', t.color);
-  $('#rvMeta').textContent = `${isReturned(t.fecha) ? '🐛 Recuperado · ' : ''}Regalo #${seqOf(t)} · ${d.getDate()} de ${MESES_L[d.getMonth()]}`;
+  $('#rvMeta').textContent = `${isReturned(t.fecha) ? '💚 Recuperado · ' : ''}Regalo #${seqOf(t)} · ${d.getDate()} de ${MESES_L[d.getMonth()]}`;
   $('#rvEmoji').textContent = t.emoji;
   $('#rvName').textContent = t.nombre;
   $('#rvFam').innerHTML = fam
@@ -1280,7 +1294,7 @@ async function thiefMove(x, y, speed = 430) {
   thief.el.classList.remove('walking');
 }
 function say(text) { const b = $('#thBubble'); b.textContent = text; b.classList.toggle('show', !!text); }
-const doorTarget = (r) => [r.left + r.width / 2 - 65, r.top + r.height / 2 - 62];
+const doorTarget = (r) => [r.left + r.width / 2 - 85, r.top + r.height / 2 - 128];
 
 function renderIncident() {
   const el = $('#incident');
@@ -1331,7 +1345,7 @@ async function runHeist() {
   document.body.classList.remove('intro-on');
   duck(false);
   finish();
-  toast(`🐛 ¡${cap(LADRON.nombre)} se robó los regalos del finde!`);
+  toast(`😈 ¡${cap(LADRON.nombre)} se robó los regalos del finde!`);
 }
 
 async function runReturn() {
@@ -1356,7 +1370,7 @@ async function runReturn() {
     thief.el.classList.add('grab'); await sleep(480); thief.el.classList.remove('grab');
   }
   stop();
-  say('Perdón… fue un bug 😅 Rollback listo, aquí están sus regalos.');
+  say('Bueno ya… se me ablandó el corazón 💚 Aquí están sus regalos.');
   sfx.sadTrombone();
   await sleep(3000);
   say('');
