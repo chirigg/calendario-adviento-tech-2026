@@ -516,7 +516,7 @@
    {
      fecha: '2026-12-02',
      nombre: '',
-     familia: 'lib',
+     familia: 'dev',
      emoji: '✨',
      color: '#f2c14e',
      tagline: '',
@@ -610,13 +610,33 @@ const TECHS = [
     repo: 'https://github.com/ag-ui-protocol/ag-ui',
     licencia: 'MIT',
   },
+  {
+    fecha: '2026-12-04',
+    nombre: 'Hyperswitch',
+    familia: 'fin',
+    emoji: '🔀',
+    color: '#5b8def',
+    tagline: 'Plataforma de pagos open source y componible: el orquestador de pagos de Juspay.',
+    queEs: [
+      'Una sola API delante de más de 100 procesadores y adquirentes (el sitio habla de 300+ integraciones), con SDKs de checkout para web, iOS, Android, React Native y Flutter, más widgets de Apple Pay, Google Pay, PayPal y Klarna.',
+      'Ruteo inteligente: por reglas, por volumen o con machine learning, para mandar cada pago al PSP con la mejor tasa de aprobación predicha. Suma un motor de reintentos configurable con más de 30 parámetros.',
+      'Trae vault PCI para tarjetas y tokens de red, 3DS independiente del PSP, conciliación de 2 y 3 vías y observabilidad de costos (interchange, fees de marca y de adquirente).',
+      'Es modular, así que tomas solo las piezas que necesitas. El core está escrito en Rust, tiene 46 mil estrellas y la v1.131.0 salió el 25 de noviembre. Juspay dice operar infraestructura de pagos para más de 400 empresas.',
+    ],
+    porQue: 'Es nuestro mundo, pero abierto. Ver cómo resuelven el ruteo entre adquirentes, los reintentos, el vault y la conciliación es una referencia gratis para contrastar nuestras propias decisiones. Y que un orquestador de este nivel sea open source cambia la conversación de construir vs. comprar en pagos.',
+    pruebalo: '# sandbox hospedado, sin instalar nada\nhttps://app.hyperswitch.io\n\n# o local con Docker\ngit clone --depth 1 --branch latest https://github.com/juspay/hyperswitch\ncd hyperswitch\nscripts/setup.sh',
+    tags: ['pagos', 'orquestación', 'ruteo', 'PCI', 'Rust'],
+    sitio: 'https://hyperswitch.io/',
+    repo: 'https://github.com/juspay/hyperswitch',
+    licencia: 'Apache-2.0',
+  },
 ];
 
 /* ---------- familias coleccionables ---------- */
 const FAMILIAS = {
   ia:    { label: 'IA & Agentes',     icon: '🤖', color: '#9f7aea' },
   obs:   { label: 'Observabilidad',   icon: '🔭', color: '#4fd1c5' },
-  lib:   { label: 'Librería',         icon: '📚', color: '#f6ad55' },
+  fin:   { label: 'Fintech & Pagos',  icon: '💳', color: '#f6ad55' },
   dev:   { label: 'DevTools',         icon: '🛠️', color: '#63b3ed' },
   front: { label: 'Frontend & UI',    icon: '🎨', color: '#f687b3' },
   data:  { label: 'Datos',            icon: '🗄️', color: '#68d391' },
