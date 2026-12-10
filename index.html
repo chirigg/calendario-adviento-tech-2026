@@ -630,6 +630,125 @@ const TECHS = [
     repo: 'https://github.com/juspay/hyperswitch',
     licencia: 'Apache-2.0',
   },
+  {
+    fecha: '2026-12-05',
+    nombre: 'Mechanical Watch',
+    familia: 'lectura',
+    emoji: '⌚',
+    color: '#d6a85c',
+    tagline: 'Bartosz Ciechanowski desarma un reloj mecánico pieza por pieza, con modelos 3D que puedes girar y animar.',
+    queEs: [
+      'Un ensayo interactivo (2022) que recorre el reloj por dentro: muelle real, tren de engranajes, escape, volante, cuerda, agujas, fecha y cuerda automática.',
+      'Cada sección trae modelos 3D que giras con el mouse, sliders para mirar por dentro y animaciones que puedes pausar o recorrer paso a paso.',
+      'Dato nerd: el volante oscila 4 veces por segundo, o sea 8 tics por segundo y 28.800 por hora. Al final compara el tamaño de las piezas con una tarjeta de crédito.',
+    ],
+    porQue: 'Es la vara más alta de cómo explicar un sistema complejo: separarlo en capas, mostrar una pieza a la vez y dejar que el lector juegue con ella. Inspiración pura para nuestros diagramas, docs y onboarding. Y un wow para el finde.',
+    pruebalo: 'Ábrelo en el computador (no en el celu), con café y sin apuro.\nTip: arrastra los modelos para girarlos y usa los sliders para ver por dentro.\nhttps://ciechanow.ski/mechanical-watch/',
+    tags: ['explicación interactiva', '3D', 'ingeniería', 'storytelling'],
+    sitio: 'https://ciechanow.ski/mechanical-watch/',
+    repo: '',
+    licencia: '',
+  },
+  {
+    fecha: '2026-12-06',
+    nombre: 'The Evolution of Trust',
+    familia: 'lectura',
+    emoji: '🤝',
+    color: '#e8875b',
+    tagline: 'Un juego de Nicky Case sobre la teoría de juegos de la confianza: por qué cooperamos, por qué no, y qué lo cambia.',
+    queEs: [
+      'Una explicación jugable (2017) del dilema del prisionero repetido: pones una moneda en la máquina y decides si cooperar o hacer trampa.',
+      'Te enfrentas a personajes con distintas estrategias (Copycat, Always Cheat, Grudger, Detective…), armas torneos y ves cómo evoluciona una población entera.',
+      'Al final mete errores y ruido en el juego, y ahí aparece lo más interesante: cuándo se sostiene la confianza y cuándo se derrumba.',
+      'Es dominio público (CC0) y tiene traducción al español latino hecha por fans.',
+    ],
+    porQue: 'Juego de domingo con trasfondo: lo mismo pasa entre equipos, servicios y personas. Cooperar, devolver la jugada y perdonar errores tiene reglas, y este juego las muestra en unos 30 minutos. Justo cuando el Grinch decidió devolver los regalos… 😇',
+    pruebalo: 'Original en inglés:\nhttps://ncase.me/trust/\n\nEn español latino (traducción de fans):\nhttps://maeriens.github.io/trust/',
+    tags: ['teoría de juegos', 'juego', 'interactivo', 'colaboración'],
+    sitio: 'https://ncase.me/trust/',
+    repo: 'https://github.com/ncase/trust',
+    licencia: 'CC0-1.0',
+  },
+  {
+    fecha: '2026-12-07',
+    nombre: 'Effect 4',
+    familia: 'arch',
+    emoji: '⚡',
+    color: '#8b93ff',
+    tagline: 'TypeScript confiable para producción: errores tipados, reintentos, concurrencia e inyección de dependencias en una sola librería.',
+    queEs: [
+      'Una librería y runtime para TypeScript donde los errores posibles quedan en la firma del tipo, en vez de esconderse en un throw.',
+      'Trae de fábrica lo que solemos reinventar: reintentos con backoff exponencial y jitter, timeouts, concurrencia estructurada con fibers y límites, limpieza automática de recursos, inyección de dependencias tipada (servicios y Layers), Schema para validar y serializar, y trazas con OpenTelemetry.',
+      'Effect 4 se reescribió desde cero y es estable desde octubre: el programa mínimo pesa 5× menos (35,6 kB → 7,1 kB gzip), procesa 6,4× más tareas concurrentes y usa 86% menos memoria por fiber. Hoy va en la 4.2.',
+      'El core no tiene dependencias, todos los paquetes salen con la misma versión y tiene soporte de largo plazo hasta 2029.',
+    ],
+    porQue: 'En pagos lo difícil no es el happy path: son los timeouts del adquirente, los reintentos, los errores que hay que distinguir y los servicios que hay que mockear en los tests. Effect hace todo eso explícito y tipado, en vez de repartirlo entre try/catch, librerías de retry y convenciones del equipo.',
+    pruebalo: 'npm install effect\n\nimport { Effect, Schedule } from "effect"\n\nconst cobrar = Effect.tryPromise(() => fetch("https://api.ejemplo.com/cobros"))\n\n// timeout de 2 s y hasta 3 reintentos con backoff exponencial\nconst conReintentos = cobrar.pipe(\n  Effect.timeout("2 seconds"),\n  Effect.retry({ schedule: Schedule.exponential("100 millis"), times: 3 })\n)\n\nEffect.runPromise(conReintentos)',
+    tags: ['TypeScript', 'errores tipados', 'reintentos', 'concurrencia', 'DI'],
+    sitio: 'https://effect.website/',
+    repo: 'https://github.com/Effect-TS/effect',
+    licencia: 'MIT',
+  },
+  {
+    fecha: '2026-12-08',
+    nombre: 'Pi',
+    familia: 'ia',
+    emoji: '🥧',
+    color: '#c58cff',
+    tagline: 'Un harness de agentes minimalista y extensible en TypeScript: el agente que haces tuyo.',
+    queEs: [
+      'Viene listo para usar como agente de código en la terminal, y también como SDK de TypeScript para meter el agente dentro de tu propio proceso de Node o Bun.',
+      'Se arma por piezas independientes: pi-ai (una API para todos los proveedores de LLM, con conteo de tokens y costos, y cambio de modelo a mitad de sesión), pi-agent-core (el loop con tools y streaming de eventos), pi-tui, un cliente MCP propio y hasta un harness durable experimental que retoma el trabajo si el proceso se cae.',
+      'Es minimalista a propósito: no trae subagentes ni modo plan. Se extiende con skills, extensiones, plantillas de prompts y temas, que se empaquetan y comparten por npm o git. También se controla en modo JSON o por RPC.',
+      'Lo hace Earendil y lo usa, por ejemplo, OpenClaw. Tiene 127 mil estrellas, licencia MIT, y la v1.9 salió el 9 de diciembre.',
+    ],
+    porQue: 'Bonus de feriado 🎉. Si estamos construyendo agentes, Pi es una referencia de cómo armar un harness serio con piezas chicas: sesiones con ramas, compactación de contexto, steering a mitad de ejecución, tools y MCP. Puedes usarlo tal cual, tomar solo pi-ai o pi-agent-core, o leer su código para ver cómo resuelven lo mismo que nosotros.',
+    pruebalo: '# como agente en la terminal\ncurl -fsSL https://pi.dev/install.sh | sh\ncd mi-proyecto && pi        # adentro: /login\n\n# o como SDK dentro de tu app\nnpm install @earendil-works/pi-coding-agent\n\nimport { createAgentSession } from "@earendil-works/pi-coding-agent"\nconst { session } = await createAgentSession()\nawait session.prompt("¿Qué archivos hay en este directorio?")\nconsole.log(session.getLastAssistantText())\nsession.dispose()',
+    tags: ['agentes', 'TypeScript', 'SDK', 'MCP', 'LLM'],
+    sitio: 'https://pi.dev/',
+    repo: 'https://github.com/earendil-works/pi',
+    licencia: 'MIT',
+  },
+  {
+    fecha: '2026-12-09',
+    nombre: 'Zero',
+    familia: 'data',
+    emoji: '⏱️',
+    color: '#4fd18b',
+    tagline: 'Sync engine para la web: las queries responden al instante desde el cliente y tu Postgres sigue siendo la fuente de verdad.',
+    queEs: [
+      'Tiene dos piezas: zero-client vive en tu app y guarda las filas que usas; zero-cache corre en el servidor con una réplica de solo lectura de tu Postgres.',
+      'Las queries (en ZQL, su motor de queries en streaming) responden primero desde el cliente, al instante, y en paralelo el servidor manda el resultado autoritativo. Las escrituras también son locales primero y se sincronizan en segundo plano.',
+      'La UI se actualiza sola cuando cambian los datos, y toda lectura y escritura pasa por tu código de servidor, así que los permisos siguen en tus manos.',
+      'Su demo Gigabugs es un issue tracker de 1,2 millones de filas que carga en menos de 2 segundos. Es open source (Apache-2.0), self-hosteable y va en la versión 1.12.',
+    ],
+    porQue: 'Es el enfoque que hace sentir instantáneas a apps como Linear, pero sobre un Postgres normal. Sirve para backoffices y paneles internos donde hoy cada clic es un spinner, y para pensar qué partes de nuestras apps podrían ser locales primero.',
+    pruebalo: 'git clone https://github.com/rocicorp/hello-zero\ncd hello-zero\npnpm i\npnpm dev:db-up        # Postgres en Docker\npnpm dev:zero-cache   # en otra terminal\npnpm dev:ui           # en una tercera terminal',
+    tags: ['sync engine', 'local-first', 'Postgres', 'TypeScript', 'realtime'],
+    sitio: 'https://zero.rocicorp.dev/',
+    repo: 'https://github.com/rocicorp/mono',
+    licencia: 'Apache-2.0',
+  },
+  {
+    fecha: '2026-12-10',
+    nombre: 'Load Balancing',
+    familia: 'lectura',
+    emoji: '⚖️',
+    color: '#6cb6ff',
+    tagline: 'Sam Rose explica los algoritmos de balanceo de carga con requests animadas que puedes acelerar, pausar y desordenar.',
+    queEs: [
+      'Parte con un solo servidor y va subiendo de nivel: round robin, round robin con pesos, pesos dinámicos y least connections.',
+      'Cada algoritmo es una simulación en vivo: requests viajando a servidores de distinta potencia, con slider de velocidad y un botón para desordenar la potencia de los servidores.',
+      'Después se pone serio con la latencia: percentiles, histogramas, sobrecarga y PEWMA, el algoritmo con que cierra. Al final hay un playground para jugar con todo.',
+      'Publicado en 2023 y actualizado en octubre de 2026.',
+    ],
+    porQue: 'Todo pago pasa por algún balanceador, y la diferencia entre round robin y least connections se nota en el p99 justo el día de más carga. Después de verlo animado no se olvida, y sirve para conversar de timeouts, colas y latencia con todo el equipo, no solo con infra.',
+    pruebalo: 'Ábrelo en el computador y dale play a cada simulación.\nTip: desordena la potencia de los servidores y mira cómo sufre round robin.\nhttps://samwho.dev/load-balancing/\n\n¿Quedaste con ganas? Del mismo autor: Hashing, Bloom Filters y Memory Allocation en samwho.dev',
+    tags: ['balanceo de carga', 'latencia', 'sistemas distribuidos', 'interactivo'],
+    sitio: 'https://samwho.dev/load-balancing/',
+    repo: '',
+    licencia: '',
+  },
 ];
 
 /* ---------- familias coleccionables ---------- */
@@ -644,7 +763,7 @@ const FAMILIAS = {
   sec:   { label: 'Seguridad',        icon: '🔐', color: '#fc8181' },
   arch:  { label: 'Arquitectura',     icon: '🧩', color: '#f2c14e' },
   trend: { label: 'Trend',            icon: '📈', color: '#ed64a6' },
-  test:  { label: 'Testing & QA',     icon: '🧪', color: '#b794f4' },
+  lectura: { label: 'Lectura',        icon: '📖', color: '#d6bc8a' },
   fun:   { label: 'Joyita rara',      icon: '💎', color: '#81e6d9' },
 };
 
@@ -657,12 +776,14 @@ const FERIADOS = ['2026-12-08']; // Inmaculada Concepción (Chile)
 /* ---------- el ladrón del finde ----------
    Desde `golpe` las puertas de `robados` aparecen robadas (404).
    Desde `devolucion`, las que ya tengan su regalo cargado en TECHS vuelven.
-   Para que vuelvan: el lunes agrega las entradas con fecha del sábado y domingo. */
+   Para que vuelvan: agrega las entradas con fecha del sábado y domingo.
+   `prometida` es la fecha que anunció; si `devolucion` es posterior, se disculpa por el atraso. */
 const LADRON = {
   nombre: 'el Grinch',
   robados: ['2026-12-05', '2026-12-06'],
   golpe: '2026-12-04',
-  devolucion: '2026-12-07',
+  prometida: '2026-12-07',
+  devolucion: '2026-12-10',
 };
 
 /* ===================================================================== */
@@ -836,13 +957,13 @@ function openModal(t, opts = {}) {
   $('#mBody').innerHTML = `
     ${t.queEs?.length ? `<h3>Qué es</h3><ul>${t.queEs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${t.porQue ? `<h3>Por qué nos interesa</h3><p>${esc(t.porQue)}</p>` : ''}
-    ${t.pruebalo ? `<h3>Pruébala en 5 minutos</h3><pre><code>${esc(t.pruebalo)}</code></pre>` : ''}
+    ${t.pruebalo ? `<h3>${t.familia === 'lectura' ? 'Cómo disfrutarlo' : 'Pruébala en 5 minutos'}</h3><pre><code>${esc(t.pruebalo)}</code></pre>` : ''}
     <div class="tags">
       ${t.licencia ? `<span class="tag lic">⚖️ ${esc(t.licencia)}</span>` : ''}
       ${(t.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`).join('')}
     </div>
     <div class="m-actions">
-      ${t.sitio ? `<a class="primary" href="${esc(t.sitio)}" target="_blank" rel="noopener">Visitar sitio ↗</a>` : ''}
+      ${t.sitio ? `<a class="primary" href="${esc(t.sitio)}" target="_blank" rel="noopener">${t.familia === 'lectura' ? 'Abrir ↗' : 'Visitar sitio ↗'}</a>` : ''}
       ${t.repo ? `<a href="${esc(t.repo)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
       <button id="copyLink">🔗 Copiar link de este día</button>
     </div>`;
@@ -1322,14 +1443,17 @@ const doorTarget = (r) => [r.left + r.width / 2 - 85, r.top + r.height / 2 - 128
 
 function renderIncident() {
   const el = $('#incident');
-  const lunes = parseKey(LADRON.devolucion);
+  const lunes = parseKey(LADRON.prometida || LADRON.devolucion);
+  const atraso = LADRON.prometida ? Math.round((parseKey(LADRON.devolucion) - lunes) / 864e5) : 0;
   if (heistActive && !heistPending) {
     el.className = 'incident open';
     el.innerHTML = `<span class="dot"></span><div><b>Incidente en curso</b> · ${esc(cap(LADRON.nombre))} se llevó los regalos del finde. Rollback estimado: ${DIAS_L[lunes.getDay()]} ${lunes.getDate()}.</div>`;
     el.hidden = false;
   } else if (allReturned && !returnPending && HOY === LADRON.devolucion) {
     el.className = 'incident ok';
-    el.innerHTML = `<span class="dot"></span><div><b>Incidente resuelto</b> · Rollback exitoso: ${esc(LADRON.nombre)} devolvió los regalos del finde. ¡Ábrelos! 🎁</div>`;
+    el.innerHTML = atraso > 0
+      ? `<span class="dot"></span><div><b>Incidente resuelto con ${atraso} ${atraso === 1 ? 'día' : 'días'} de atraso</b> · Rollback exitoso: ${esc(LADRON.nombre)} devolvió los regalos del finde. Postmortem: no tenía on-call 📟 ¡Ábrelos! 🎁</div>`
+      : `<span class="dot"></span><div><b>Incidente resuelto</b> · Rollback exitoso: ${esc(LADRON.nombre)} devolvió los regalos del finde. ¡Ábrelos! 🎁</div>`;
     el.hidden = false;
   } else {
     el.hidden = true;
@@ -1394,7 +1518,9 @@ async function runReturn() {
     thief.el.classList.add('grab'); await sleep(480); thief.el.classList.remove('grab');
   }
   stop();
-  say('Bueno ya… se me ablandó el corazón 💚 Aquí están sus regalos.');
+  say(LADRON.prometida && LADRON.devolucion > LADRON.prometida
+    ? 'Perdón la demora… el feriado me pilló 😅 Se me ablandó el corazón 💚 Aquí están sus regalos.'
+    : 'Bueno ya… se me ablandó el corazón 💚 Aquí están sus regalos.');
   sfx.sadTrombone();
   await sleep(3000);
   say('');
