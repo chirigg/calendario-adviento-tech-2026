@@ -830,6 +830,26 @@ const TECHS = [
     repo: 'https://github.com/thesysdev/openui',
     licencia: 'MIT',
   },
+  {
+    fecha: '2026-12-15',
+    nombre: 'Mastra',
+    familia: 'ia',
+    emoji: '🧭',
+    color: '#9aa4ff',
+    tagline: 'El framework TypeScript para pasar de un prototipo de agente a algo que de verdad llega a producción.',
+    queEs: [
+      'Agentes que razonan, eligen tools e iteran hasta llegar a una respuesta, conectados a más de 40 proveedores de modelos (OpenAI, Anthropic, Gemini y más) con una sola interfaz.',
+      'Cuando necesitas control explícito, workflows en grafo con una sintaxis simple: .then(), .branch() y .parallel(). Agentes y workflows pueden pausarse para esperar aprobación humana y retomar donde quedaron, aunque pasen días, porque el estado queda guardado.',
+      'Manejo de contexto completo: historial de conversación, RAG sobre tus APIs, bases de datos o archivos, y Observational Memory para que el agente se comporte de forma coherente en el tiempo. También puedes publicar tus agentes y tools como servidores MCP.',
+      'Trae evals y observabilidad incluidos, y Mastra Studio: una interfaz local para construir, probar y depurar agentes, workflows y tools. Tiene 30 mil estrellas y va en la 1.89. El core es Apache-2.0; solo las carpetas ee/ tienen licencia enterprise.',
+    ],
+    porQue: 'Pi y Freehand son harnesses; Mastra es el framework para construir el producto alrededor del agente. Human-in-the-loop con estado persistente, workflows deterministas donde no queremos que el modelo improvise, evals y trazas son justo lo que se necesita para poner un agente cerca de un flujo de pagos sin perder el control.',
+    pruebalo: 'npm create mastra@latest mi-agente -- --llm anthropic\ncd mi-agente\nnpm run dev\n\n# abre Mastra Studio y conversa con tu agente, mira sus tools y workflows\nhttp://localhost:4111',
+    tags: ['agentes', 'TypeScript', 'workflows', 'human-in-the-loop', 'RAG', 'MCP'],
+    sitio: 'https://mastra.ai/',
+    repo: 'https://github.com/mastra-ai/mastra',
+    licencia: 'Apache-2.0',
+  },
 ];
 
 /* ---------- familias coleccionables ---------- */
